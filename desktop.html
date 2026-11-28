@@ -43,7 +43,6 @@
   </script>
 
   <style>
-    /* Custom scrollbar & mobile frame styling */
     * {
       -webkit-tap-highlight-color: transparent;
       box-sizing: border-box;
@@ -61,7 +60,6 @@
       overflow-x: hidden;
     }
 
-    /* Hide scrollbars inside mobile app container while preserving scroll */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -70,7 +68,6 @@
       scrollbar-width: none;
     }
 
-    /* Animated futuristic globe grid in hero banner */
     @keyframes pulseGlow {
       0%, 100% { opacity: 0.75; transform: scale(1); }
       50% { opacity: 1; transform: scale(1.03); }
@@ -87,23 +84,6 @@
       animation: liveDot 1.8s infinite;
     }
 
-    /* Price flash animations */
-    @keyframes flashGreen {
-      0% { background-color: rgba(0, 230, 118, 0.28); }
-      100% { background-color: transparent; }
-    }
-    @keyframes flashRed {
-      0% { background-color: rgba(255, 61, 87, 0.28); }
-      100% { background-color: transparent; }
-    }
-    .flash-up {
-      animation: flashGreen 0.55s ease-out;
-    }
-    .flash-down {
-      animation: flashRed 0.55s ease-out;
-    }
-
-    /* Desktop phone frame vs Full width toggle */
     .app-shell {
       width: 100%;
       max-width: 440px;
@@ -139,7 +119,7 @@
 </head>
 <body class="min-h-screen flex flex-col items-center justify-center sm:p-4">
 
-  <!-- Desktop Top Bar Controls (Hidden on small mobile screens) -->
+  <!-- Desktop Top Bar Controls -->
   <div class="hidden sm:flex items-center justify-between w-full max-w-[440px] mb-2.5 px-2 text-xs text-slate-400 transition-all duration-300" id="desktopToolbar">
     <div class="flex items-center gap-2">
       <span class="inline-block w-2 h-2 rounded-full bg-emeraldNeon live-pulse"></span>
@@ -147,17 +127,17 @@
     </div>
     <button onclick="toggleLayoutWidth()" id="layoutToggleBtn" class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0d1626] hover:bg-[#15233c] border border-[#1f304d] text-slate-200 transition cursor-pointer">
       <i class="fa-solid fa-up-right-and-down-left-from-center text-[10px] text-emeraldNeon"></i>
-      <span id="layoutToggleLabel">Mode Lebar</span>
+      <span id="layoutToggleLabel" data-i18n="wideMode">Mode Lebar</span>
     </button>
   </div>
 
   <!-- Main Mobile-First App Container -->
   <div id="appShell" class="app-shell phone-mode">
 
-    <!-- Toast Notification Banner (Replaces alert()) -->
+    <!-- Toast Notification Banner -->
     <div id="toastContainer" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col gap-2 w-[90%] max-w-[380px]"></div>
 
-    <!-- Simulated Mobile Status Bar (Decorative on desktop frame) -->
+    <!-- Simulated Mobile Status Bar -->
     <div class="hidden sm:flex items-center justify-between px-6 pt-2.5 pb-1 text-[11px] font-semibold text-slate-300 select-none shrink-0 bg-[#060b14]">
       <span id="statusClock">21:48</span>
       <div class="w-24 h-4 bg-black rounded-full border border-slate-800/80"></div>
@@ -173,7 +153,6 @@
       <!-- Top Header -->
       <header class="flex items-center justify-between px-4 pt-3 pb-2.5 sticky top-0 z-20 bg-[#060b14]/90 backdrop-blur-md">
         <div class="flex items-center gap-2.5">
-          <!-- Custom SVG Rising Chart Logo matching reference -->
           <div class="w-9 h-9 rounded-xl bg-emeraldNeon/10 border border-emeraldNeon/30 flex items-center justify-center shadow-neon-green">
             <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none">
               <rect x="5" y="21" width="5" height="10" rx="1.5" fill="#00e676"/>
@@ -187,15 +166,22 @@
               <span class="font-extrabold tracking-tight text-white text-base">TRADING</span>
               <span class="font-extrabold tracking-tight text-emeraldNeon text-base">EV$</span>
             </div>
-            <p class="text-[10px] text-slate-400 font-medium mt-0.5">Global Trading Platform</p>
+            <p class="text-[10px] text-slate-400 font-medium mt-0.5" data-i18n="platformTagline">Global Trading Platform</p>
           </div>
         </div>
 
-        <div class="flex items-center gap-2.5">
-          <button onclick="showToast('Semua sistem eksekusi optimal (Latency 12ms)', 'info')" class="relative w-9 h-9 rounded-full bg-[#0d1522] border border-[#1a273d] flex items-center justify-center text-slate-300 hover:text-white transition">
+        <div class="flex items-center gap-2">
+          <!-- Quick Language Switcher Pill -->
+          <button onclick="openLanguageModal()" class="h-9 px-2.5 rounded-full bg-[#0d1522] hover:bg-[#152238] border border-[#1a273d] flex items-center gap-1.5 text-slate-200 transition cursor-pointer" title="Ganti Bahasa / Change Language">
+            <span id="headerLangFlag" class="text-sm leading-none">🇮🇩</span>
+            <span id="headerLangCode" class="text-[11px] font-bold uppercase text-emeraldNeon">ID</span>
+          </button>
+
+          <button onclick="showToast(t('toastSystemOptimal'), 'info')" class="relative w-9 h-9 rounded-full bg-[#0d1522] border border-[#1a273d] flex items-center justify-center text-slate-300 hover:text-white transition">
             <i class="fa-regular fa-bell text-sm"></i>
             <span class="absolute top-2 right-2.5 w-1.5 h-1.5 rounded-full bg-emeraldNeon"></span>
           </button>
+
           <button onclick="switchTab('pengaturan')" class="relative w-9 h-9 rounded-full bg-gradient-to-tr from-sky-500/30 to-emeraldNeon/30 border border-emeraldNeon/40 flex items-center justify-center text-white">
             <i class="fa-solid fa-user text-xs text-sky-200"></i>
             <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emeraldNeon border-2 border-[#060b14]"></span>
@@ -203,10 +189,9 @@
         </div>
       </header>
 
-      <!-- Hero Banner: Futuristic Globe & Global Landmarks -->
+      <!-- Hero Banner -->
       <div class="px-4 mt-1">
         <div class="relative rounded-2xl overflow-hidden border border-[#1d3152] bg-gradient-to-b from-[#0a1d3a] via-[#081326] to-[#060b14] p-4 min-h-[148px] flex flex-col justify-center items-center text-center shadow-lg">
-          <!-- Custom SVG Holographic Globe & Skyline Silhouette Background -->
           <svg class="absolute inset-0 w-full h-full object-cover opacity-55 globe-glow pointer-events-none" viewBox="0 0 400 160" fill="none" preserveAspectRatio="xMidYMid slice">
             <defs>
               <radialGradient id="globeGrad" cx="50%" cy="45%" r="55%">
@@ -219,25 +204,22 @@
             <ellipse cx="200" cy="82" rx="52" ry="76" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="0.8"/>
             <ellipse cx="200" cy="82" rx="26" ry="76" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="0.8"/>
             <ellipse cx="200" cy="82" rx="76" ry="26" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="0.8"/>
-            <!-- Connection Arcs -->
             <path d="M90 95 Q 200 20 315 88" stroke="#00e676" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.8"/>
             <path d="M125 65 Q 205 115 285 60" stroke="#7dd3fc" stroke-width="1" opacity="0.7"/>
-            <!-- Stylized Landmarks Left (Liberty/Tower) & Right (Eiffel/Big Ben) -->
             <path d="M22 155 L22 95 L28 85 L34 95 L34 155 Z M42 155 L42 108 L54 108 L54 155 Z M60 155 L60 118 L74 118 L74 155 Z" fill="#0d2342" opacity="0.85"/>
             <path d="M335 155 L346 92 L350 75 L354 92 L365 155 Z M312 155 L312 102 L322 102 L322 155 Z M372 155 L372 115 L385 115 L385 155 Z" fill="#0d2342" opacity="0.85"/>
           </svg>
 
-          <!-- Overlay Vignette -->
           <div class="absolute inset-0 bg-gradient-to-t from-[#060b14] via-transparent to-[#060b14]/40"></div>
 
           <div class="relative z-10 max-w-[290px]">
             <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emeraldNeon/15 border border-emeraldNeon/30 text-emeraldNeon text-[10px] font-semibold mb-1.5">
               <span class="w-1.5 h-1.5 rounded-full bg-emeraldNeon live-pulse"></span>
-              <span>LIVE GLOBAL MARKETS</span>
+              <span data-i18n="liveGlobalMarkets">LIVE GLOBAL MARKETS</span>
             </div>
             <h1 class="text-lg font-extrabold text-white leading-tight drop-shadow">
-              Trade Globally<br/>
-              <span class="text-emeraldNeon">Earn Without Limits</span>
+              <span data-i18n="heroTitle1">Trade Globally</span><br/>
+              <span class="text-emeraldNeon" data-i18n="heroTitle2">Earn Without Limits</span>
             </h1>
             <p class="text-[11px] text-sky-200/90 font-medium mt-1.5 tracking-wide">
               New York • London • Zurich • Tokyo
@@ -252,8 +234,8 @@
           <div class="flex items-center justify-between">
             <div>
               <div class="flex items-center gap-2 text-slate-400 text-xs font-medium">
-                <span>Account Balance</span>
-                <button onclick="toggleBalanceVisibility()" class="text-slate-400 hover:text-white transition" title="Sembunyikan/Tampilkan Saldo">
+                <span data-i18n="accountBalance">Account Balance</span>
+                <button onclick="toggleBalanceVisibility()" class="text-slate-400 hover:text-white transition">
                   <i id="eyeIcon" class="fa-regular fa-eye text-xs"></i>
                 </button>
               </div>
@@ -268,7 +250,7 @@
 
             <button onclick="openDepositModal()" class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emeraldNeon/10 hover:bg-emeraldNeon/20 border border-emeraldNeon text-emeraldNeon font-bold text-xs shadow-neon-green transition active:scale-95 cursor-pointer">
               <i class="fa-solid fa-wallet"></i>
-              <span>Deposit</span>
+              <span data-i18n="deposit">Deposit</span>
             </button>
           </div>
         </div>
@@ -281,35 +263,35 @@
             <div class="w-9 h-9 rounded-xl bg-emeraldNeon/10 flex items-center justify-center text-emeraldNeon">
               <i class="fa-solid fa-chart-line text-sm"></i>
             </div>
-            <span class="text-[11px] font-medium text-slate-200">Trade</span>
+            <span class="text-[11px] font-medium text-slate-200" data-i18n="quickTrade">Trade</span>
           </button>
 
           <button onclick="switchTab('market')" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl bg-[#0c1422] hover:bg-[#132036] border border-[#1a273d] transition active:scale-95">
             <div class="w-9 h-9 rounded-xl bg-sky-500/10 flex items-center justify-center text-sky-400">
               <i class="fa-solid fa-globe text-sm"></i>
             </div>
-            <span class="text-[11px] font-medium text-slate-200">Markets</span>
+            <span class="text-[11px] font-medium text-slate-200" data-i18n="quickMarkets">Markets</span>
           </button>
 
           <button onclick="switchTab('riwayat')" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl bg-[#0c1422] hover:bg-[#132036] border border-[#1a273d] transition active:scale-95">
             <div class="w-9 h-9 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400">
               <i class="fa-solid fa-chart-pie text-sm"></i>
             </div>
-            <span class="text-[11px] font-medium text-slate-200">Portfolio</span>
+            <span class="text-[11px] font-medium text-slate-200" data-i18n="quickPortfolio">Portfolio</span>
           </button>
 
           <button onclick="switchTab('riwayat', true)" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl bg-[#0c1422] hover:bg-[#132036] border border-[#1a273d] transition active:scale-95">
             <div class="w-9 h-9 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400">
               <i class="fa-regular fa-newspaper text-sm"></i>
             </div>
-            <span class="text-[11px] font-medium text-slate-200">News</span>
+            <span class="text-[11px] font-medium text-slate-200" data-i18n="quickNews">News</span>
           </button>
 
-          <button onclick="switchTab('pengaturan')" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl bg-[#0c1422] hover:bg-[#132036] border border-[#1a273d] transition active:scale-95">
-            <div class="w-9 h-9 rounded-xl bg-slate-500/15 flex items-center justify-center text-sky-300">
-              <i class="fa-solid fa-grip text-sm"></i>
+          <button onclick="openLanguageModal()" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl bg-[#0c1422] hover:bg-[#132036] border border-[#1a273d] transition active:scale-95">
+            <div class="w-9 h-9 rounded-xl bg-emeraldNeon/10 flex items-center justify-center text-emeraldNeon">
+              <i class="fa-solid fa-language text-sm"></i>
             </div>
-            <span class="text-[11px] font-medium text-slate-200">More</span>
+            <span class="text-[11px] font-medium text-slate-200" data-i18n="quickLanguage">Bahasa</span>
           </button>
         </div>
       </div>
@@ -317,9 +299,9 @@
       <!-- Pasar Global (Global Markets) List -->
       <div class="px-4 mt-4">
         <div class="flex items-center justify-between mb-2.5">
-          <h2 class="text-sm font-bold text-white tracking-wide">Pasar Global</h2>
+          <h2 class="text-sm font-bold text-white tracking-wide" data-i18n="globalMarkets">Pasar Global</h2>
           <button onclick="switchTab('market')" class="text-xs font-semibold text-sky-400 hover:text-sky-300 flex items-center gap-1">
-            <span>Lihat Semua</span>
+            <span data-i18n="viewAll">Lihat Semua</span>
             <i class="fa-solid fa-arrow-right text-[10px]"></i>
           </button>
         </div>
@@ -335,8 +317,8 @@
       <header class="px-4 pt-3 pb-2 sticky top-0 z-20 bg-[#060b14]/95 backdrop-blur-md border-b border-[#141f33]">
         <div class="flex items-center justify-between mb-3">
           <div>
-            <h1 class="text-lg font-extrabold text-white">Pasar Global</h1>
-            <p class="text-[11px] text-slate-400">Real-time multi-asset quotes & spreads</p>
+            <h1 class="text-lg font-extrabold text-white" data-i18n="globalMarkets">Pasar Global</h1>
+            <p class="text-[11px] text-slate-400" data-i18n="marketSubtitle">Kutipan multi-aset & spread real-time</p>
           </div>
           <span class="px-2.5 py-1 rounded-full bg-emeraldNeon/10 border border-emeraldNeon/30 text-emeraldNeon text-[10px] font-bold">
             0.0 Pip Spread
@@ -346,7 +328,7 @@
         <!-- Search Input -->
         <div class="relative mb-3">
           <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-          <input id="marketSearchInput" type="text" oninput="renderMarketPage()" placeholder="Cari simbol (BTC, XAU, AAPL, EUR)..." class="w-full pl-9 pr-4 py-2 rounded-xl bg-[#0c1422] border border-[#1a273d] focus:border-emeraldNeon/60 focus:outline-none text-xs text-white placeholder-slate-500" />
+          <input id="marketSearchInput" type="text" oninput="renderMarketPage()" data-i18n-placeholder="searchSymbolPlaceholder" placeholder="Cari simbol (BTC, XAU, AAPL, EUR)..." class="w-full pl-9 pr-4 py-2 rounded-xl bg-[#0c1422] border border-[#1a273d] focus:border-emeraldNeon/60 focus:outline-none text-xs text-white placeholder-slate-500" />
         </div>
 
         <!-- Category Filter Tabs -->
@@ -371,7 +353,6 @@
           <div>
             <div class="relative inline-block">
               <select id="tradeAssetSelect" onchange="changeTradeAsset(this.value)" class="appearance-none bg-transparent text-white font-extrabold text-base pr-5 focus:outline-none cursor-pointer">
-                <!-- Populated dynamically -->
               </select>
               <i class="fa-solid fa-caret-down text-slate-400 text-xs absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none"></i>
             </div>
@@ -386,7 +367,7 @@
           <button onclick="toggleFavoriteAsset()" id="favAssetBtn" class="w-8 h-8 rounded-lg bg-[#0c1422] border border-[#1a273d] flex items-center justify-center text-amber-400 hover:bg-[#152238] transition">
             <i class="fa-solid fa-star text-xs"></i>
           </button>
-          <button onclick="toggleLayoutWidth()" class="w-8 h-8 rounded-lg bg-[#0c1422] border border-[#1a273d] flex items-center justify-center text-slate-300 hover:text-white transition" title="Perluas Grafik">
+          <button onclick="toggleLayoutWidth()" class="w-8 h-8 rounded-lg bg-[#0c1422] border border-[#1a273d] flex items-center justify-center text-slate-300 hover:text-white transition">
             <i class="fa-solid fa-expand text-xs"></i>
           </button>
         </div>
@@ -395,7 +376,6 @@
       <!-- Timeframe Selector -->
       <div class="px-4 py-2 flex items-center justify-between border-b border-[#121c2e] bg-[#070d18]">
         <div id="timeframeButtons" class="flex items-center gap-1 overflow-x-auto no-scrollbar">
-          <!-- 1m, 5m, 15m, 1h, 4h, 1d, 1w, 1mo -->
         </div>
       </div>
 
@@ -416,7 +396,7 @@
         </div>
       </div>
 
-      <!-- Interactive HTML5 Candlestick + Volume + RSI Canvas -->
+      <!-- Interactive HTML5 Candlestick Canvas -->
       <div class="relative w-full bg-[#060b14] border-y border-[#141f33]" style="height: 275px;" id="chartContainer">
         <canvas id="tradingCanvas" class="w-full h-full block cursor-crosshair"></canvas>
       </div>
@@ -424,7 +404,7 @@
       <!-- Lot Size Selector & BUY / SELL Execution Buttons -->
       <div class="px-4 pt-3 pb-2 bg-[#060b14]">
         <div class="flex items-center justify-between mb-2.5 bg-[#0c1422] border border-[#1a273d] rounded-xl px-3 py-1.5">
-          <span class="text-[11px] font-semibold text-slate-400">Volume (Lot):</span>
+          <span class="text-[11px] font-semibold text-slate-400" data-i18n="volumeLot">Volume (Lot):</span>
           <div class="flex items-center gap-1.5">
             <button onclick="adjustLot(-0.1)" class="w-6 h-6 rounded-md bg-[#152238] hover:bg-[#1e3150] text-white font-bold text-xs flex items-center justify-center">-</button>
             <input id="lotSizeInput" type="number" step="0.05" min="0.01" max="50" value="0.10" class="w-16 text-center bg-transparent font-mono font-bold text-xs text-white focus:outline-none" />
@@ -441,16 +421,16 @@
           <button onclick="executeTrade('BUY')" class="flex items-center justify-center gap-2.5 py-3 rounded-xl bg-emeraldNeon hover:bg-[#1aff8c] text-[#04120a] font-extrabold shadow-neon-green transition active:scale-95 cursor-pointer">
             <i class="fa-solid fa-arrow-up text-lg"></i>
             <div class="text-left leading-tight">
-              <div class="text-sm font-black tracking-wide">BUY</div>
-              <div class="text-[10px] font-bold opacity-80">(UP)</div>
+              <div class="text-sm font-black tracking-wide" data-i18n="buyBtn">BUY</div>
+              <div class="text-[10px] font-bold opacity-80" data-i18n="upSub">(UP)</div>
             </div>
           </button>
 
           <button onclick="executeTrade('SELL')" class="flex items-center justify-center gap-2.5 py-3 rounded-xl bg-crimsonNeon hover:bg-[#ff576d] text-white font-extrabold shadow-neon-red transition active:scale-95 cursor-pointer">
             <i class="fa-solid fa-arrow-down text-lg"></i>
             <div class="text-left leading-tight">
-              <div class="text-sm font-black tracking-wide">SELL</div>
-              <div class="text-[10px] font-bold opacity-90">(DOWN)</div>
+              <div class="text-sm font-black tracking-wide" data-i18n="sellBtn">SELL</div>
+              <div class="text-[10px] font-bold opacity-90" data-i18n="downSub">(DOWN)</div>
             </div>
           </button>
         </div>
@@ -459,38 +439,36 @@
       <!-- Bottom Tabs: Order Book, Market Depth, Trades -->
       <div class="px-4 mt-2">
         <div class="flex items-center border-b border-[#1a273d] text-xs font-bold">
-          <button onclick="switchOrderTab('orderbook')" id="tab-orderbook" class="pb-2 px-3 border-b-2 border-emeraldNeon text-white transition">Order Book</button>
-          <button onclick="switchOrderTab('depth')" id="tab-depth" class="pb-2 px-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition">Market Depth</button>
-          <button onclick="switchOrderTab('recent')" id="tab-recent" class="pb-2 px-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition">Trades</button>
+          <button onclick="switchOrderTab('orderbook')" id="tab-orderbook" class="pb-2 px-3 border-b-2 border-emeraldNeon text-white transition" data-i18n="orderBook">Order Book</button>
+          <button onclick="switchOrderTab('depth')" id="tab-depth" class="pb-2 px-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition" data-i18n="marketDepth">Market Depth</button>
+          <button onclick="switchOrderTab('recent')" id="tab-recent" class="pb-2 px-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition" data-i18n="recentTrades">Trades</button>
         </div>
 
         <div id="orderBookContent" class="py-2.5">
-          <!-- Rendered dynamically -->
         </div>
       </div>
     </main>
 
     <!-- ==================== VIEW 4: PORTFOLIO & RIWAYAT ==================== -->
     <main id="view-riwayat" class="view-section hidden flex-1 overflow-y-auto no-scrollbar pb-24">
-      <!-- Header -->
       <header class="px-4 pt-3 pb-2.5 flex items-center justify-between sticky top-0 z-20 bg-[#060b14]/95 backdrop-blur-md">
         <div class="flex items-center gap-2">
           <div class="w-8 h-8 rounded-full bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
             <i class="fa-solid fa-chart-pie text-sm"></i>
           </div>
-          <h1 class="text-lg font-extrabold text-white">Portfolio</h1>
+          <h1 class="text-lg font-extrabold text-white" data-i18n="portfolioTitle">Portfolio</h1>
         </div>
-        <button onclick="switchTab('trade')" class="px-3 py-1.5 rounded-xl bg-[#0c1422] border border-[#1a273d] text-xs font-semibold text-emeraldNeon hover:bg-[#132036] transition">
+        <button onclick="switchTab('trade')" class="px-3 py-1.5 rounded-xl bg-[#0c1422] border border-[#1a273d] text-xs font-semibold text-emeraldNeon hover:bg-[#132036] transition" data-i18n="newTradeBtn">
           + Trade Baru
         </button>
       </header>
 
-      <!-- Total Equity Card + Mini Area Sparkline -->
+      <!-- Total Equity Card -->
       <div class="px-4 mt-1">
         <div class="rounded-2xl bg-[#0c1422] border border-[#1a273d] p-4 flex items-center justify-between">
           <div>
             <div class="flex items-center gap-1.5 text-xs text-slate-400 font-medium">
-              <span>Total Equity</span>
+              <span data-i18n="totalEquity">Total Equity</span>
               <i class="fa-solid fa-circle-info text-[10px]"></i>
             </div>
             <div id="portfolioEquityDisplay" class="text-2xl font-extrabold text-white font-mono mt-1">
@@ -502,7 +480,6 @@
             </div>
           </div>
 
-          <!-- Green Area Chart SVG -->
           <div class="w-28 h-16">
             <svg viewBox="0 0 120 60" class="w-full h-full overflow-visible">
               <defs>
@@ -523,85 +500,83 @@
         <div class="grid grid-cols-4 gap-2">
           <div class="rounded-xl bg-[#0c1422] border border-[#1a273d] p-2.5">
             <i class="fa-solid fa-wallet text-sky-400 text-xs mb-1.5 block"></i>
-            <div class="text-[10px] text-slate-400">Balance</div>
+            <div class="text-[10px] text-slate-400" data-i18n="metricBalance">Balance</div>
             <div id="metricBalance" class="text-[11px] font-bold text-white font-mono mt-0.5 truncate">$25,160.30</div>
           </div>
 
           <div class="rounded-xl bg-[#0c1422] border border-[#1a273d] p-2.5">
             <i class="fa-solid fa-arrow-trend-up text-emeraldNeon text-xs mb-1.5 block"></i>
-            <div class="text-[10px] text-slate-400">Profit/Loss</div>
+            <div class="text-[10px] text-slate-400" data-i18n="metricPnl">Profit/Loss</div>
             <div id="metricPnl" class="text-[11px] font-bold text-emeraldNeon font-mono mt-0.5 truncate">+$620.20</div>
           </div>
 
           <div class="rounded-xl bg-[#0c1422] border border-[#1a273d] p-2.5">
             <i class="fa-solid fa-coins text-amber-400 text-xs mb-1.5 block"></i>
-            <div class="text-[10px] text-slate-400">Margin</div>
+            <div class="text-[10px] text-slate-400" data-i18n="metricMargin">Margin</div>
             <div id="metricMargin" class="text-[11px] font-bold text-white font-mono mt-0.5 truncate">$674.50</div>
           </div>
 
           <div class="rounded-xl bg-[#0c1422] border border-[#1a273d] p-2.5">
             <i class="fa-solid fa-shield-halved text-emeraldNeon text-xs mb-1.5 block"></i>
-            <div class="text-[10px] text-slate-400">Free Margin</div>
+            <div class="text-[10px] text-slate-400" data-i18n="metricFreeMargin">Free Margin</div>
             <div id="metricFreeMargin" class="text-[11px] font-bold text-white font-mono mt-0.5 truncate">$25,106.00</div>
           </div>
         </div>
       </div>
 
-      <!-- Posisi Terbuka (Open Positions) -->
+      <!-- Posisi Terbuka -->
       <div class="px-4 mt-4">
         <div class="flex items-center justify-between mb-2">
-          <h2 class="text-sm font-bold text-white">Posisi Terbuka (<span id="openPosCount">1</span>)</h2>
+          <h2 class="text-sm font-bold text-white"><span data-i18n="openPositions">Posisi Terbuka</span> (<span id="openPosCount">1</span>)</h2>
           <span class="text-[11px] text-sky-400 font-medium">Live Floating P&L</span>
         </div>
 
         <div id="openPositionsList" class="space-y-2">
-          <!-- Rendered dynamically -->
         </div>
       </div>
 
-      <!-- Riwayat Transaksi (Transaction History) -->
+      <!-- Riwayat Transaksi -->
       <div class="px-4 mt-4">
         <div class="flex items-center justify-between mb-2">
           <div class="flex items-center gap-1.5">
             <i class="fa-regular fa-clock text-sky-400 text-xs"></i>
-            <h2 class="text-sm font-bold text-white">Riwayat Transaksi</h2>
+            <h2 class="text-sm font-bold text-white" data-i18n="transactionHistory">Riwayat Transaksi</h2>
           </div>
-          <span class="text-[11px] text-slate-400">Terbaru</span>
+          <span class="text-[11px] text-slate-400" data-i18n="latest">Terbaru</span>
         </div>
 
         <div id="tradeHistoryList" class="rounded-2xl bg-[#0c1422] border border-[#1a273d] divide-y divide-[#152033] overflow-hidden">
-          <!-- Rendered dynamically -->
         </div>
       </div>
 
-      <!-- Berita Pasar (Market News) -->
+      <!-- Berita Pasar -->
       <div id="marketNewsSection" class="px-4 mt-4">
         <div class="flex items-center justify-between mb-2">
-          <h2 class="text-sm font-bold text-white">Berita Pasar</h2>
+          <h2 class="text-sm font-bold text-white" data-i18n="marketNews">Berita Pasar</h2>
           <span class="text-[11px] text-sky-400 font-medium">Global Feed</span>
         </div>
 
         <div class="space-y-2.5">
-          <div onclick="showToast('Berita lengkap: Indeks S&P 500 & Bitcoin menguat seiring optimisme likuiditas global.', 'info')" class="rounded-2xl bg-[#0c1422] hover:bg-[#111d30] border border-[#1a273d] p-3 flex items-center gap-3 cursor-pointer transition">
+          <div onclick="showToast(t('news1Detail'), 'info')" class="rounded-2xl bg-[#0c1422] hover:bg-[#111d30] border border-[#1a273d] p-3 flex items-center gap-3 cursor-pointer transition">
             <div class="w-16 h-12 rounded-xl bg-gradient-to-br from-blue-900 via-slate-800 to-red-900 border border-slate-700 flex flex-col items-center justify-center shrink-0 text-center p-1">
               <i class="fa-solid fa-landmark text-sky-300 text-sm"></i>
               <span class="text-[8px] font-bold text-white mt-0.5 tracking-wider">WALL ST</span>
             </div>
             <div class="flex-1 min-w-0">
-              <h3 class="text-xs font-bold text-white leading-snug">Wall Street Menguat, Pasar Global Optimis</h3>
-              <p class="text-[10px] text-slate-400 mt-1">2 jam yang lalu • Global Markets</p>
+              <h3 class="text-xs font-bold text-white leading-snug" data-i18n="news1Title">Wall Street Menguat, Pasar Global Optimis</h3>
+              <p class="text-[10px] text-slate-400 mt-1" data-i18n="news1Meta">2 jam yang lalu • Global Markets</p>
             </div>
             <i class="fa-solid fa-chevron-right text-slate-500 text-xs"></i>
           </div>
 
-          <div onclick="showToast('Analisis Emas (XAU/USD): Permintaan bank sentral menjaga harga di atas $2,740.', 'info')" class="rounded-2xl bg-[#0c1422] hover:bg-[#111d30] border border-[#1a273d] p-3 flex items-center gap-3 cursor-pointer transition">
+          <div onclick="showToast(t('news2Detail'), 'info')" class="rounded-2xl bg-[#0c1422] hover:bg-[#111d30] border border-[#1a273d] p-3 flex items-center gap-3 cursor-pointer transition">
             <div class="w-16 h-12 rounded-xl bg-gradient-to-br from-amber-900/80 to-slate-900 border border-amber-700/40 flex flex-col items-center justify-center shrink-0 text-center p-1">
               <i class="fa-solid fa-coins text-amber-400 text-sm"></i>
               <span class="text-[8px] font-bold text-amber-200 mt-0.5 tracking-wider">GOLD</span>
             </div>
             <div class="flex-1 min-w-0">
-              <h3 class="text-xs font-bold text-white leading-snug">Emas XAU/USD Bertahan di Zona Bullish</h3>
-              <p class="text-[10px] text-slate-400 mt-1">4 jam yang lalu • Commodities</p>
+              <h3 class="text-xs font-bold text-white leading-snug" data-i18n="news2Title">Emas XAU/USD Bertahan di Zona Bullish</h3>
+              <p class="text-[10px] text-slate-400 mt-1" data-i18n="news2Meta">4 jam yang lalu • Commodities</p>
             </div>
             <i class="fa-solid fa-chevron-right text-slate-500 text-xs"></i>
           </div>
@@ -612,8 +587,8 @@
     <!-- ==================== VIEW 5: PENGATURAN (SETTINGS) ==================== -->
     <main id="view-pengaturan" class="view-section hidden flex-1 overflow-y-auto no-scrollbar pb-24">
       <header class="px-4 pt-3 pb-3 border-b border-[#141f33]">
-        <h1 class="text-lg font-extrabold text-white">Pengaturan Akun</h1>
-        <p class="text-[11px] text-slate-400">Keamanan, preferensi eksekusi & simulasi akun</p>
+        <h1 class="text-lg font-extrabold text-white" data-i18n="settingsTitle">Pengaturan Akun</h1>
+        <p class="text-[11px] text-slate-400" data-i18n="settingsSubtitle">Bahasa, keamanan, preferensi eksekusi & simulasi akun</p>
       </header>
 
       <div class="px-4 mt-4 space-y-4">
@@ -633,23 +608,69 @@
           </div>
         </div>
 
-        <!-- Trust & Security Badges (Matching Reference Screenshots) -->
+        <!-- Language & Region Section (SUPER COMPLETE) -->
+        <div class="rounded-2xl bg-[#0c1422] border border-emeraldNeon/35 p-4 shadow-md">
+          <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-xl bg-emeraldNeon/15 text-emeraldNeon flex items-center justify-center">
+                <i class="fa-solid fa-earth-asia text-sm"></i>
+              </div>
+              <div>
+                <h3 class="text-xs font-extrabold text-white" data-i18n="languageSectionTitle">Bahasa & Wilayah (16 Bahasa)</h3>
+                <p class="text-[10px] text-slate-400" data-i18n="languageSectionDesc">Ubah bahasa seluruh antarmuka secara instan</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Language Selector Button -->
+          <button onclick="openLanguageModal()" class="w-full mt-2 p-3 rounded-xl bg-[#080e19] hover:bg-[#101b30] border border-[#1d2e4c] flex items-center justify-between transition cursor-pointer">
+            <div class="flex items-center gap-3">
+              <span id="settingsActiveLangFlag" class="text-xl">🇮🇩</span>
+              <div class="text-left">
+                <div id="settingsActiveLangNative" class="text-xs font-bold text-white">Bahasa Indonesia</div>
+                <div id="settingsActiveLangSub" class="text-[10px] text-slate-400">Indonesia • Asia Tenggara</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 text-emeraldNeon text-xs font-bold">
+              <span data-i18n="changeBtn">Ubah</span>
+              <i class="fa-solid fa-chevron-right text-[10px]"></i>
+            </div>
+          </button>
+
+          <!-- Popular Quick Language Pills -->
+          <div class="grid grid-cols-4 gap-1.5 mt-2.5">
+            <button onclick="setLanguage('id')" class="quick-lang-pill py-1.5 px-2 rounded-lg bg-[#080e19] border border-[#1a273d] hover:border-emeraldNeon/60 text-[11px] font-semibold text-slate-200 flex items-center justify-center gap-1 transition cursor-pointer" data-lang="id">
+              <span>🇮🇩</span><span>ID</span>
+            </button>
+            <button onclick="setLanguage('en')" class="quick-lang-pill py-1.5 px-2 rounded-lg bg-[#080e19] border border-[#1a273d] hover:border-emeraldNeon/60 text-[11px] font-semibold text-slate-200 flex items-center justify-center gap-1 transition cursor-pointer" data-lang="en">
+              <span>🇬🇧</span><span>EN</span>
+            </button>
+            <button onclick="setLanguage('ar')" class="quick-lang-pill py-1.5 px-2 rounded-lg bg-[#080e19] border border-[#1a273d] hover:border-emeraldNeon/60 text-[11px] font-semibold text-slate-200 flex items-center justify-center gap-1 transition cursor-pointer" data-lang="ar">
+              <span>🇸🇦</span><span>AR</span>
+            </button>
+            <button onclick="setLanguage('zh')" class="quick-lang-pill py-1.5 px-2 rounded-lg bg-[#080e19] border border-[#1a273d] hover:border-emeraldNeon/60 text-[11px] font-semibold text-slate-200 flex items-center justify-center gap-1 transition cursor-pointer" data-lang="zh">
+              <span>🇨🇳</span><span>中文</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Trust & Security Badges -->
         <div class="rounded-2xl bg-[#0c1422] border border-[#1a273d] p-4">
-          <h3 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-3">Infrastruktur & Keamanan</h3>
+          <h3 class="text-xs font-bold text-slate-300 uppercase tracking-wider mb-3" data-i18n="infraSecurity">Infrastruktur & Keamanan</h3>
           <div class="grid grid-cols-3 gap-2 text-center">
             <div class="p-2.5 rounded-xl bg-[#080e19] border border-[#162338]">
               <i class="fa-solid fa-shield-halved text-emeraldNeon text-base mb-1.5"></i>
-              <div class="text-[10px] font-bold text-white leading-tight">Bank-Level Security</div>
+              <div class="text-[10px] font-bold text-white leading-tight" data-i18n="bankSecurity">Bank-Level Security</div>
               <div class="text-[9px] text-slate-400 mt-0.5">AES-256 SSL</div>
             </div>
             <div class="p-2.5 rounded-xl bg-[#080e19] border border-[#162338]">
               <i class="fa-solid fa-bolt text-emeraldNeon text-base mb-1.5"></i>
-              <div class="text-[10px] font-bold text-white leading-tight">Ultra Fast Execution</div>
+              <div class="text-[10px] font-bold text-white leading-tight" data-i18n="fastExec">Ultra Fast Execution</div>
               <div class="text-[9px] text-slate-400 mt-0.5">&lt; 15ms Latency</div>
             </div>
             <div class="p-2.5 rounded-xl bg-[#080e19] border border-[#162338]">
               <i class="fa-solid fa-headset text-emeraldNeon text-base mb-1.5"></i>
-              <div class="text-[10px] font-bold text-white leading-tight">24/7 Support</div>
+              <div class="text-[10px] font-bold text-white leading-tight" data-i18n="support247">24/7 Support</div>
               <div class="text-[9px] text-slate-400 mt-0.5">Global Desk</div>
             </div>
           </div>
@@ -659,31 +680,31 @@
         <div class="rounded-2xl bg-[#0c1422] border border-[#1a273d] divide-y divide-[#152033]">
           <div class="p-3.5 flex items-center justify-between">
             <div>
-              <div class="text-xs font-bold text-white">Deposit Dana Virtual</div>
-              <div class="text-[11px] text-slate-400">Tambah saldo simulasi instan</div>
+              <div class="text-xs font-bold text-white" data-i18n="virtualDepositTitle">Deposit Dana Virtual</div>
+              <div class="text-[11px] text-slate-400" data-i18n="virtualDepositDesc">Tambah saldo simulasi instan</div>
             </div>
             <button onclick="openDepositModal()" class="px-3 py-1.5 rounded-xl bg-emeraldNeon/15 border border-emeraldNeon text-emeraldNeon text-xs font-bold hover:bg-emeraldNeon/25 transition">
-              + Deposit
+              + <span data-i18n="deposit">Deposit</span>
             </button>
           </div>
 
           <div class="p-3.5 flex items-center justify-between">
             <div>
-              <div class="text-xs font-bold text-white">One-Click Trading</div>
-              <div class="text-[11px] text-slate-400">Eksekusi instan tanpa konfirmasi ulang</div>
+              <div class="text-xs font-bold text-white" data-i18n="oneClickTitle">One-Click Trading</div>
+              <div class="text-[11px] text-slate-400" data-i18n="oneClickDesc">Eksekusi instan tanpa konfirmasi ulang</div>
             </div>
             <label class="relative inline-flex items-center cursor-pointer">
-              <input type="checkbox" checked class="sr-only peer" onchange="showToast('Preferensi One-Click Trading diperbarui', 'info')">
+              <input type="checkbox" checked class="sr-only peer" onchange="showToast(t('oneClickUpdated'), 'info')">
               <div class="w-9 h-5 bg-slate-700 rounded-full peer peer-checked:bg-emeraldNeon after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-full"></div>
             </label>
           </div>
 
           <div class="p-3.5 flex items-center justify-between">
             <div>
-              <div class="text-xs font-bold text-crimsonNeon">Reset Akun Demo</div>
-              <div class="text-[11px] text-slate-400">Kembalikan saldo ke $25,160.30 awal</div>
+              <div class="text-xs font-bold text-crimsonNeon" data-i18n="resetDemoTitle">Reset Akun Demo</div>
+              <div class="text-[11px] text-slate-400" data-i18n="resetDemoDesc">Kembalikan saldo ke $25,160.30 awal</div>
             </div>
-            <button onclick="resetDemoAccount()" class="px-3 py-1.5 rounded-xl bg-crimsonNeon/15 border border-crimsonNeon/50 text-crimsonNeon text-xs font-bold hover:bg-crimsonNeon/25 transition">
+            <button onclick="resetDemoAccount()" class="px-3 py-1.5 rounded-xl bg-crimsonNeon/15 border border-crimsonNeon/50 text-crimsonNeon text-xs font-bold hover:bg-crimsonNeon/25 transition" data-i18n="resetBtn">
               Reset
             </button>
           </div>
@@ -695,7 +716,7 @@
             <span class="text-white">TRADING</span>
             <span class="text-emeraldNeon">EV$</span>
           </div>
-          <p class="text-[11px] text-slate-400 mt-0.5">Your Global Trading Partner • v2.6.0</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Your Global Trading Partner • v2.7.0</p>
         </div>
       </div>
     </main>
@@ -703,57 +724,86 @@
     <!-- ==================== BOTTOM NAVIGATION BAR (5 TABS) ==================== -->
     <nav class="absolute bottom-0 inset-x-0 z-30 bg-[#080f1c]/95 backdrop-blur-lg border-t border-[#18253c] px-2 pt-1.5 pb-2.5 sm:pb-3">
       <div class="grid grid-cols-5 items-end text-center">
-        <!-- Tab 1: Beranda -->
         <button onclick="switchTab('beranda')" id="nav-beranda" class="nav-btn flex flex-col items-center gap-1 text-emeraldNeon transition cursor-pointer">
           <i class="fa-solid fa-house text-base"></i>
-          <span class="text-[10px] font-semibold">Beranda</span>
+          <span class="text-[10px] font-semibold" data-i18n="navHome">Beranda</span>
         </button>
 
-        <!-- Tab 2: Market -->
         <button onclick="switchTab('market')" id="nav-market" class="nav-btn flex flex-col items-center gap-1 text-slate-400 hover:text-slate-200 transition cursor-pointer">
           <i class="fa-solid fa-chart-simple text-base"></i>
-          <span class="text-[10px] font-medium">Market</span>
+          <span class="text-[10px] font-medium" data-i18n="navMarket">Market</span>
         </button>
 
-        <!-- Tab 3: Center Floating Glowing Green Trade Button -->
         <div class="flex flex-col items-center -mt-6">
-          <button onclick="switchTab('trade')" id="nav-trade" class="w-13 h-13 w-[52px] h-[52px] rounded-full bg-gradient-to-b from-[#1aff8c] to-[#00c853] border-4 border-[#060b14] shadow-neon-green-lg flex items-center justify-center text-[#04140b] transition-transform active:scale-90 hover:scale-105 cursor-pointer" title="Trade">
+          <button onclick="switchTab('trade')" id="nav-trade" class="w-[52px] h-[52px] rounded-full bg-gradient-to-b from-[#1aff8c] to-[#00c853] border-4 border-[#060b14] shadow-neon-green-lg flex items-center justify-center text-[#04140b] transition-transform active:scale-90 hover:scale-105 cursor-pointer" title="Trade">
             <i class="fa-solid fa-arrow-right-arrow-left rotate-90 text-lg font-black"></i>
           </button>
-          <span class="text-[10px] font-semibold text-slate-300 mt-0.5">Trade</span>
+          <span class="text-[10px] font-semibold text-slate-300 mt-0.5" data-i18n="navTrade">Trade</span>
         </div>
 
-        <!-- Tab 4: Riwayat / Portfolio -->
         <button onclick="switchTab('riwayat')" id="nav-riwayat" class="nav-btn relative flex flex-col items-center gap-1 text-slate-400 hover:text-slate-200 transition cursor-pointer">
           <i class="fa-regular fa-file-lines text-base"></i>
-          <span class="text-[10px] font-medium">Riwayat</span>
+          <span class="text-[10px] font-medium" data-i18n="navHistory">Riwayat</span>
           <span id="navPosBadge" class="absolute -top-1 right-4 w-4 h-4 rounded-full bg-emeraldNeon text-[#04140b] text-[9px] font-extrabold flex items-center justify-center">1</span>
         </button>
 
-        <!-- Tab 5: Pengaturan -->
         <button onclick="switchTab('pengaturan')" id="nav-pengaturan" class="nav-btn flex flex-col items-center gap-1 text-slate-400 hover:text-slate-200 transition cursor-pointer">
           <i class="fa-solid fa-gear text-base"></i>
-          <span class="text-[10px] font-medium">Pengaturan</span>
+          <span class="text-[10px] font-medium" data-i18n="navSettings">Pengaturan</span>
         </button>
       </div>
     </nav>
 
+    <!-- ==================== LANGUAGE SELECTOR MODAL (SUPER COMPLETE) ==================== -->
+    <div id="languageModal" class="hidden absolute inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-3 sm:p-4">
+      <div class="w-full max-w-[400px] max-h-[85%] rounded-3xl bg-[#0c1422] border border-[#223452] flex flex-col shadow-2xl overflow-hidden">
+        <!-- Modal Header -->
+        <div class="p-4 border-b border-[#18253c] flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-emeraldNeon/15 text-emeraldNeon flex items-center justify-center">
+              <i class="fa-solid fa-globe"></i>
+            </div>
+            <div>
+              <h3 class="text-sm font-extrabold text-white" data-i18n="chooseLanguageTitle">Pilih Bahasa Aplikasi</h3>
+              <p class="text-[10px] text-slate-400">16 Global & Regional Languages</p>
+            </div>
+          </div>
+          <button onclick="closeLanguageModal()" class="w-7 h-7 rounded-full bg-[#152238] text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">
+            <i class="fa-solid fa-xmark text-xs"></i>
+          </button>
+        </div>
+
+        <!-- Search Language Input -->
+        <div class="px-4 pt-3 pb-2 shrink-0">
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input id="languageSearchInput" type="text" oninput="renderLanguageList()" data-i18n-placeholder="searchLangPlaceholder" placeholder="Cari bahasa (Indonesia, English, 日本語, العربية)..." class="w-full pl-9 pr-4 py-2 rounded-xl bg-[#070c16] border border-[#1a273d] focus:border-emeraldNeon focus:outline-none text-xs text-white placeholder-slate-500" />
+          </div>
+        </div>
+
+        <!-- Scrollable Language List -->
+        <div id="languageListContainer" class="flex-1 overflow-y-auto no-scrollbar px-4 pb-4 space-y-1.5">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </div>
+
     <!-- ==================== DEPOSIT MODAL ==================== -->
     <div id="depositModal" class="hidden absolute inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
-      <div class="w-full max-w-[380px] rounded-3xl bg-[#0c1422] border border-[#223452] p-5 shadow-2xl animate-[fadeIn_0.2s_ease-out]">
+      <div class="w-full max-w-[380px] rounded-3xl bg-[#0c1422] border border-[#223452] p-5 shadow-2xl">
         <div class="flex items-center justify-between mb-3">
           <div class="flex items-center gap-2">
             <div class="w-8 h-8 rounded-xl bg-emeraldNeon/15 text-emeraldNeon flex items-center justify-center">
               <i class="fa-solid fa-wallet"></i>
             </div>
-            <h3 class="text-base font-extrabold text-white">Deposit Dana</h3>
+            <h3 class="text-base font-extrabold text-white" data-i18n="depositModalTitle">Deposit Dana</h3>
           </div>
           <button onclick="closeDepositModal()" class="w-7 h-7 rounded-full bg-[#152238] text-slate-400 hover:text-white flex items-center justify-center">
             <i class="fa-solid fa-xmark text-xs"></i>
           </button>
         </div>
 
-        <p class="text-xs text-slate-400 mb-3">Pilih atau masukkan nominal deposit virtual instan (USD) ke akun trading Anda:</p>
+        <p class="text-xs text-slate-400 mb-3" data-i18n="depositModalDesc">Pilih atau masukkan nominal deposit virtual instan (USD) ke akun trading Anda:</p>
 
         <div class="grid grid-cols-3 gap-2 mb-3">
           <button onclick="setDepositAmount(500)" class="py-2 rounded-xl bg-[#121e33] hover:bg-emeraldNeon/20 border border-[#1f3152] text-xs font-mono font-bold text-white transition">$500</button>
@@ -766,7 +816,7 @@
           <input id="depositAmountInput" type="number" value="1000" min="10" max="1000000" class="w-full pl-8 pr-4 py-2.5 rounded-xl bg-[#070c16] border border-[#1f3152] focus:border-emeraldNeon focus:outline-none font-mono font-bold text-white text-sm" />
         </div>
 
-        <button onclick="confirmDeposit()" class="w-full py-3 rounded-xl bg-emeraldNeon hover:bg-[#1aff8c] text-[#04140b] font-extrabold text-sm shadow-neon-green transition active:scale-95 cursor-pointer">
+        <button onclick="confirmDeposit()" class="w-full py-3 rounded-xl bg-emeraldNeon hover:bg-[#1aff8c] text-[#04140b] font-extrabold text-sm shadow-neon-green transition active:scale-95 cursor-pointer" data-i18n="confirmDepositBtn">
           Konfirmasi Deposit Instan
         </button>
       </div>
@@ -776,8 +826,1252 @@
 
   <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
   <script>
+    // -------------------- 0. SUPER COMPLETE 16-LANGUAGE I18N DICTIONARY --------------------
+    const LANGUAGES = [
+      { code: 'id', flag: '🇮🇩', native: 'Bahasa Indonesia', english: 'Indonesian', region: 'Indonesia • Asia Tenggara', dir: 'ltr' },
+      { code: 'en', flag: '🇬🇧', native: 'English (UK/US)', english: 'English', region: 'Global • International', dir: 'ltr' },
+      { code: 'ms', flag: '🇲🇾', native: 'Bahasa Melayu', english: 'Malay', region: 'Malaysia • Brunei', dir: 'ltr' },
+      { code: 'zh', flag: '🇨🇳', native: '简体中文', english: 'Chinese (Simplified)', region: '中国 • 新加坡', dir: 'ltr' },
+      { code: 'zh-TW', flag: '🇹🇼', native: '繁體中文', english: 'Chinese (Traditional)', region: '台灣 • 香港', dir: 'ltr' },
+      { code: 'ja', flag: '🇯🇵', native: '日本語', english: 'Japanese', region: '日本 • Tokyo', dir: 'ltr' },
+      { code: 'ko', flag: '🇰🇷', native: '한국어', english: 'Korean', region: '대한민국 • Seoul', dir: 'ltr' },
+      { code: 'ar', flag: '🇸🇦', native: 'العربية', english: 'Arabic (RTL)', region: 'الشرق الأوسط • الخليج', dir: 'rtl' },
+      { code: 'es', flag: '🇪🇸', native: 'Español', english: 'Spanish', region: 'España • Latinoamérica', dir: 'ltr' },
+      { code: 'fr', flag: '🇫🇷', native: 'Français', english: 'French', region: 'France • Suisse • Canada', dir: 'ltr' },
+      { code: 'de', flag: '🇩🇪', native: 'Deutsch', english: 'German', region: 'Deutschland • Zürich', dir: 'ltr' },
+      { code: 'ru', flag: '🇷🇺', native: 'Русский', english: 'Russian', region: 'Россия • СНГ', dir: 'ltr' },
+      { code: 'th', flag: '🇹🇭', native: 'ภาษาไทย', english: 'Thai', region: 'ประเทศไทย • Bangkok', dir: 'ltr' },
+      { code: 'vi', flag: '🇻🇳', native: 'Tiếng Việt', english: 'Vietnamese', region: 'Việt Nam', dir: 'ltr' },
+      { code: 'hi', flag: '🇮🇳', native: 'हिन्दी', english: 'Hindi', region: 'भारत • India', dir: 'ltr' },
+      { code: 'pt', flag: '🇧🇷', native: 'Português', english: 'Portuguese', region: 'Brasil • Portugal', dir: 'ltr' }
+    ];
+
+    const TRANSLATIONS = {
+      id: {
+        wideMode: 'Mode Lebar',
+        phoneMode: 'Mode Ponsel',
+        platformTagline: 'Global Trading Platform',
+        liveGlobalMarkets: 'PASAR GLOBAL LANGSUNG',
+        heroTitle1: 'Trade Globally',
+        heroTitle2: 'Earn Without Limits',
+        accountBalance: 'Saldo Akun',
+        deposit: 'Deposit',
+        quickTrade: 'Trade',
+        quickMarkets: 'Pasar',
+        quickPortfolio: 'Portofolio',
+        quickNews: 'Berita',
+        quickLanguage: 'Bahasa',
+        globalMarkets: 'Pasar Global',
+        viewAll: 'Lihat Semua',
+        marketSubtitle: 'Kutipan multi-aset & spread real-time',
+        searchSymbolPlaceholder: 'Cari simbol (BTC, XAU, AAPL, EUR)...',
+        volumeLot: 'Volume (Lot):',
+        buyBtn: 'BUY',
+        upSub: '(NAIK)',
+        sellBtn: 'SELL',
+        downSub: '(TURUN)',
+        orderBook: 'Buku Order',
+        marketDepth: 'Kedalaman Pasar',
+        recentTrades: 'Transaksi',
+        portfolioTitle: 'Portofolio',
+        newTradeBtn: '+ Trade Baru',
+        totalEquity: 'Total Ekuitas',
+        metricBalance: 'Saldo',
+        metricPnl: 'Profit/Loss',
+        metricMargin: 'Margin',
+        metricFreeMargin: 'Margin Bebas',
+        openPositions: 'Posisi Terbuka',
+        transactionHistory: 'Riwayat Transaksi',
+        latest: 'Terbaru',
+        marketNews: 'Berita Pasar',
+        news1Title: 'Wall Street Menguat, Pasar Global Optimis',
+        news1Meta: '2 jam yang lalu • Pasar Global',
+        news1Detail: 'Indeks S&P 500 & Bitcoin menguat seiring optimisme likuiditas global.',
+        news2Title: 'Emas XAU/USD Bertahan di Zona Bullish',
+        news2Meta: '4 jam yang lalu • Komoditas',
+        news2Detail: 'Permintaan bank sentral menjaga harga emas tetap di atas $2,740.',
+        settingsTitle: 'Pengaturan Akun',
+        settingsSubtitle: 'Bahasa, keamanan, preferensi eksekusi & simulasi akun',
+        languageSectionTitle: 'Bahasa & Wilayah (16 Bahasa)',
+        languageSectionDesc: 'Ubah bahasa seluruh antarmuka secara instan',
+        changeBtn: 'Ubah',
+        infraSecurity: 'Infrastruktur & Keamanan',
+        bankSecurity: 'Keamanan Tingkat Bank',
+        fastExec: 'Eksekusi Super Cepat',
+        support247: 'Dukungan 24/7',
+        virtualDepositTitle: 'Deposit Dana Virtual',
+        virtualDepositDesc: 'Tambah saldo simulasi instan',
+        oneClickTitle: 'Trading Satu Klik',
+        oneClickDesc: 'Eksekusi instan tanpa konfirmasi ulang',
+        oneClickUpdated: 'Preferensi Trading Satu Klik diperbarui',
+        resetDemoTitle: 'Reset Akun Demo',
+        resetDemoDesc: 'Kembalikan saldo ke $25,160.30 awal',
+        resetBtn: 'Reset',
+        navHome: 'Beranda',
+        navMarket: 'Market',
+        navTrade: 'Trade',
+        navHistory: 'Riwayat',
+        navSettings: 'Pengaturan',
+        chooseLanguageTitle: 'Pilih Bahasa Aplikasi',
+        searchLangPlaceholder: 'Cari bahasa (Indonesia, English, 日本語, العربية)...',
+        depositModalTitle: 'Deposit Dana',
+        depositModalDesc: 'Pilih atau masukkan nominal deposit virtual instan (USD) ke akun trading Anda:',
+        confirmDepositBtn: 'Konfirmasi Deposit Instan',
+        toastSystemOptimal: 'Semua sistem eksekusi optimal (Latency 12ms)',
+        toastLangChanged: 'Bahasa diubah ke Bahasa Indonesia',
+        closeBtn: 'Tutup',
+        noOpenPos: 'Belum ada posisi terbuka. Klik BUY atau SELL di menu Trade.',
+        noInstrument: 'Instrumen tidak ditemukan.'
+      },
+      en: {
+        wideMode: 'Wide Mode',
+        phoneMode: 'Phone Mode',
+        platformTagline: 'Global Trading Platform',
+        liveGlobalMarkets: 'LIVE GLOBAL MARKETS',
+        heroTitle1: 'Trade Globally',
+        heroTitle2: 'Earn Without Limits',
+        accountBalance: 'Account Balance',
+        deposit: 'Deposit',
+        quickTrade: 'Trade',
+        quickMarkets: 'Markets',
+        quickPortfolio: 'Portfolio',
+        quickNews: 'News',
+        quickLanguage: 'Language',
+        globalMarkets: 'Global Markets',
+        viewAll: 'View All',
+        marketSubtitle: 'Real-time multi-asset quotes & spreads',
+        searchSymbolPlaceholder: 'Search symbol (BTC, XAU, AAPL, EUR)...',
+        volumeLot: 'Volume (Lot):',
+        buyBtn: 'BUY',
+        upSub: '(UP)',
+        sellBtn: 'SELL',
+        downSub: '(DOWN)',
+        orderBook: 'Order Book',
+        marketDepth: 'Market Depth',
+        recentTrades: 'Trades',
+        portfolioTitle: 'Portfolio',
+        newTradeBtn: '+ New Trade',
+        totalEquity: 'Total Equity',
+        metricBalance: 'Balance',
+        metricPnl: 'Profit/Loss',
+        metricMargin: 'Margin',
+        metricFreeMargin: 'Free Margin',
+        openPositions: 'Open Positions',
+        transactionHistory: 'Transaction History',
+        latest: 'Latest',
+        marketNews: 'Market News',
+        news1Title: 'Wall Street Rallies, Global Markets Optimistic',
+        news1Meta: '2 hours ago • Global Markets',
+        news1Detail: 'S&P 500 & Bitcoin climb higher amid global liquidity optimism.',
+        news2Title: 'Gold XAU/USD Holds Strong in Bullish Zone',
+        news2Meta: '4 hours ago • Commodities',
+        news2Detail: 'Central bank demand keeps gold prices firmly above $2,740.',
+        settingsTitle: 'Account Settings',
+        settingsSubtitle: 'Language, security, execution preferences & simulation',
+        languageSectionTitle: 'Language & Region (16 Languages)',
+        languageSectionDesc: 'Switch the entire interface language instantly',
+        changeBtn: 'Change',
+        infraSecurity: 'Infrastructure & Security',
+        bankSecurity: 'Bank-Level Security',
+        fastExec: 'Ultra Fast Execution',
+        support247: '24/7 Support',
+        virtualDepositTitle: 'Virtual Funds Deposit',
+        virtualDepositDesc: 'Add instant demo funds to your balance',
+        oneClickTitle: 'One-Click Trading',
+        oneClickDesc: 'Instant order execution without confirmation',
+        oneClickUpdated: 'One-Click Trading preference updated',
+        resetDemoTitle: 'Reset Demo Account',
+        resetDemoDesc: 'Restore balance to initial $25,160.30',
+        resetBtn: 'Reset',
+        navHome: 'Home',
+        navMarket: 'Markets',
+        navTrade: 'Trade',
+        navHistory: 'Portfolio',
+        navSettings: 'Settings',
+        chooseLanguageTitle: 'Select App Language',
+        searchLangPlaceholder: 'Search language (English, Indonesian, 日本語, العربية)...',
+        depositModalTitle: 'Deposit Funds',
+        depositModalDesc: 'Select or enter an instant virtual USD deposit amount:',
+        confirmDepositBtn: 'Confirm Instant Deposit',
+        toastSystemOptimal: 'All execution engines optimal (12ms latency)',
+        toastLangChanged: 'Language switched to English',
+        closeBtn: 'Close',
+        noOpenPos: 'No open positions yet. Tap BUY or SELL in Trade tab.',
+        noInstrument: 'No matching instruments found.'
+      },
+      ms: {
+        wideMode: 'Mod Lebar',
+        phoneMode: 'Mod Telefon',
+        platformTagline: 'Platform Dagangan Global',
+        liveGlobalMarkets: 'PASARAN GLOBAL LANGSUNG',
+        heroTitle1: 'Trade Globally',
+        heroTitle2: 'Earn Without Limits',
+        accountBalance: 'Baki Akaun',
+        deposit: 'Deposit',
+        quickTrade: 'Dagang',
+        quickMarkets: 'Pasaran',
+        quickPortfolio: 'Portfolio',
+        quickNews: 'Berita',
+        quickLanguage: 'Bahasa',
+        globalMarkets: 'Pasaran Global',
+        viewAll: 'Lihat Semua',
+        marketSubtitle: 'Sebut harga berbilang aset & spread masa nyata',
+        searchSymbolPlaceholder: 'Cari simbol (BTC, XAU, AAPL, EUR)...',
+        volumeLot: 'Volum (Lot):',
+        buyBtn: 'BELI',
+        upSub: '(NAIK)',
+        sellBtn: 'JUAL',
+        downSub: '(TURUN)',
+        orderBook: 'Buku Pesanan',
+        marketDepth: 'Kedalaman Pasaran',
+        recentTrades: 'Dagangan',
+        portfolioTitle: 'Portfolio',
+        newTradeBtn: '+ Dagangan Baru',
+        totalEquity: 'Jumlah Ekuiti',
+        metricBalance: 'Baki',
+        metricPnl: 'Untung/Rugi',
+        metricMargin: 'Margin',
+        metricFreeMargin: 'Margin Bebas',
+        openPositions: 'Posisi Terbuka',
+        transactionHistory: 'Sejarah Transaksi',
+        latest: 'Terkini',
+        marketNews: 'Berita Pasaran',
+        news1Title: 'Wall Street Mengukuh, Pasaran Global Optimis',
+        news1Meta: '2 jam lalu • Pasaran Global',
+        news1Detail: 'Indeks S&P 500 & Bitcoin meningkat seiring kecairan global.',
+        news2Title: 'Emas XAU/USD Kekal di Zon Bullish',
+        news2Meta: '4 jam lalu • Komoditi',
+        news2Detail: 'Permintaan bank pusat mengekalkan harga emas melebihi $2,740.',
+        settingsTitle: 'Tetapan Akaun',
+        settingsSubtitle: 'Bahasa, keselamatan, keutamaan pelaksanaan & simulasi',
+        languageSectionTitle: 'Bahasa & Wilayah (16 Bahasa)',
+        languageSectionDesc: 'Tukar bahasa keseluruhan aplikasi serta-merta',
+        changeBtn: 'Tukar',
+        infraSecurity: 'Infrastruktur & Keselamatan',
+        bankSecurity: 'Keselamatan Tahap Bank',
+        fastExec: 'Pelaksanaan Ultra Pantas',
+        support247: 'Sokongan 24/7',
+        virtualDepositTitle: 'Deposit Dana Maya',
+        virtualDepositDesc: 'Tambah baki simulasi serta-merta',
+        oneClickTitle: 'Dagangan Satu Klik',
+        oneClickDesc: 'Pelaksanaan pesanan segera tanpa pengesahan',
+        oneClickUpdated: 'Keutamaan Dagangan Satu Klik dikemas kini',
+        resetDemoTitle: 'Set Semula Akaun Demo',
+        resetDemoDesc: 'Kembalikan baki ke $25,160.30 asal',
+        resetBtn: 'Set Semula',
+        navHome: 'Utama',
+        navMarket: 'Pasaran',
+        navTrade: 'Dagang',
+        navHistory: 'Sejarah',
+        navSettings: 'Tetapan',
+        chooseLanguageTitle: 'Pilih Bahasa Aplikasi',
+        searchLangPlaceholder: 'Cari bahasa...',
+        depositModalTitle: 'Deposit Dana',
+        depositModalDesc: 'Pilih atau masukkan jumlah deposit maya segera (USD):',
+        confirmDepositBtn: 'Sahkan Deposit Segera',
+        toastSystemOptimal: 'Semua sistem pelaksanaan optimum (Latency 12ms)',
+        toastLangChanged: 'Bahasa ditukar kepada Bahasa Melayu',
+        closeBtn: 'Tutup',
+        noOpenPos: 'Tiada posisi terbuka lagi.',
+        noInstrument: 'Instrumen tidak ditemui.'
+      },
+      zh: {
+        wideMode: '宽屏模式',
+        phoneMode: '手机模式',
+        platformTagline: '全球金融交易平台',
+        liveGlobalMarkets: '全球实时行情',
+        heroTitle1: '交易全球',
+        heroTitle2: '收益无界限',
+        accountBalance: '账户余额',
+        deposit: '充值入金',
+        quickTrade: '交易',
+        quickMarkets: '行情',
+        quickPortfolio: '资产',
+        quickNews: '快讯',
+        quickLanguage: '语言',
+        globalMarkets: '全球市场',
+        viewAll: '查看全部',
+        marketSubtitle: '多资产实时报价与极低点差',
+        searchSymbolPlaceholder: '搜索代码 (BTC, XAU, AAPL, EUR)...',
+        volumeLot: '交易手数 (Lot):',
+        buyBtn: '买入',
+        upSub: '(看涨)',
+        sellBtn: '卖出',
+        downSub: '(看跌)',
+        orderBook: '订单簿',
+        marketDepth: '市场深度',
+        recentTrades: '最新成交',
+        portfolioTitle: '投资组合',
+        newTradeBtn: '+ 新建订单',
+        totalEquity: '账户总净值',
+        metricBalance: '可用余额',
+        metricPnl: '浮动盈亏',
+        metricMargin: '已用保证金',
+        metricFreeMargin: '可用保证金',
+        openPositions: '当前持仓',
+        transactionHistory: '历史成交记录',
+        latest: '最新',
+        marketNews: '市场快讯',
+        news1Title: '华尔街全线上涨，全球市场情绪乐观',
+        news1Meta: '2小时前 • 全球市场',
+        news1Detail: '受全球流动性预期推动，标普500指数与比特币双双走强。',
+        news2Title: '现货黄金 XAU/USD 稳守多头区域',
+        news2Meta: '4小时前 • 大宗商品',
+        news2Detail: '各国央行持续购金支撑金价企稳于 $2,740 上方。',
+        settingsTitle: '账户设置',
+        settingsSubtitle: '语言偏好、安全中心、交易执行与模拟账户',
+        languageSectionTitle: '语言与地区 (支持16种语言)',
+        languageSectionDesc: '即时切换整个应用界面语言',
+        changeBtn: '更改',
+        infraSecurity: '基础设施与安全保障',
+        bankSecurity: '银行级安全加密',
+        fastExec: '超高速订单执行',
+        support247: '24/7 全天候客服',
+        virtualDepositTitle: '模拟资金充值',
+        virtualDepositDesc: '一键增加模拟账户余额',
+        oneClickTitle: '一键极速交易',
+        oneClickDesc: '无需二次弹窗确认直接下单',
+        oneClickUpdated: '一键交易设置已更新',
+        resetDemoTitle: '重置模拟账户',
+        resetDemoDesc: '恢复初始余额至 $25,160.30',
+        resetBtn: '重置',
+        navHome: '首页',
+        navMarket: '行情',
+        navTrade: '交易',
+        navHistory: '持仓',
+        navSettings: '设置',
+        chooseLanguageTitle: '选择应用语言',
+        searchLangPlaceholder: '搜索语言 (中文, English, Indonesia, 日本語)...',
+        depositModalTitle: '账户充值',
+        depositModalDesc: '选择或输入即时模拟入金金额 (USD)：',
+        confirmDepositBtn: '确认立即充值',
+        toastSystemOptimal: '所有交易撮合引擎运行正常 (延迟 12ms)',
+        toastLangChanged: '语言已切换为简体中文',
+        closeBtn: '平仓',
+        noOpenPos: '暂无持仓订单，请前往交易页面下单。',
+        noInstrument: '未找到相关交易品种。'
+      },
+      'zh-TW': {
+        wideMode: '寬螢幕模式',
+        phoneMode: '手機模式',
+        platformTagline: '全球金融交易平台',
+        liveGlobalMarkets: '全球即時行情',
+        heroTitle1: '交易全球',
+        heroTitle2: '收益無極限',
+        accountBalance: '帳戶餘額',
+        deposit: '儲值入金',
+        quickTrade: '交易',
+        quickMarkets: '市場',
+        quickPortfolio: '資產',
+        quickNews: '新聞',
+        quickLanguage: '語言',
+        globalMarkets: '全球市場',
+        viewAll: '查看全部',
+        marketSubtitle: '多資產即時報價與極低點差',
+        searchSymbolPlaceholder: '搜尋代碼 (BTC, XAU, AAPL, EUR)...',
+        volumeLot: '交易手數 (Lot):',
+        buyBtn: '買入',
+        upSub: '(看漲)',
+        sellBtn: '賣出',
+        downSub: '(看跌)',
+        orderBook: '委託簿',
+        marketDepth: '市場深度',
+        recentTrades: '最新成交',
+        portfolioTitle: '投資組合',
+        newTradeBtn: '+ 新增交易',
+        totalEquity: '帳戶總淨值',
+        metricBalance: '可用餘額',
+        metricPnl: '浮動盈虧',
+        metricMargin: '已用保證金',
+        metricFreeMargin: '可用保證金',
+        openPositions: '目前持倉',
+        transactionHistory: '歷史交易紀錄',
+        latest: '最新',
+        marketNews: '市場新聞',
+        news1Title: '華爾街全線上揚，全球市場樂觀',
+        news1Meta: '2小時前 • 全球市場',
+        news1Detail: '受全球流動性樂觀情緒帶動，標普500與比特幣同步走高。',
+        news2Title: '黃金 XAU/USD 穩守多頭區間',
+        news2Meta: '4小時前 • 大宗商品',
+        news2Detail: '各國央行買盤支撐金價穩站 $2,740 之上。',
+        settingsTitle: '帳戶設定',
+        settingsSubtitle: '語言偏好、安全中心、下單設定與模擬帳戶',
+        languageSectionTitle: '語言與地區 (16種語言)',
+        languageSectionDesc: '即時切換整個應用程式介面語言',
+        changeBtn: '變更',
+        infraSecurity: '基礎設施與安全防護',
+        bankSecurity: '銀行級安全加密',
+        fastExec: '超高速訂單執行',
+        support247: '24/7 全天候支援',
+        virtualDepositTitle: '模擬資金儲值',
+        virtualDepositDesc: '即時增加模擬帳戶餘額',
+        oneClickTitle: '一鍵極速下單',
+        oneClickDesc: '無需二次確認直接執行訂單',
+        oneClickUpdated: '一鍵交易偏好已更新',
+        resetDemoTitle: '重設模擬帳戶',
+        resetDemoDesc: '將餘額恢復為初始 $25,160.30',
+        resetBtn: '重設',
+        navHome: '首頁',
+        navMarket: '市場',
+        navTrade: '交易',
+        navHistory: '紀錄',
+        navSettings: '設定',
+        chooseLanguageTitle: '選擇應用程式語言',
+        searchLangPlaceholder: '搜尋語言...',
+        depositModalTitle: '資金儲值',
+        depositModalDesc: '選擇或輸入即時虛擬入金金額 (USD)：',
+        confirmDepositBtn: '確認立即儲值',
+        toastSystemOptimal: '所有執行引擎運作正常 (延遲 12ms)',
+        toastLangChanged: '語言已切換為繁體中文',
+        closeBtn: '平倉',
+        noOpenPos: '目前無持倉部位。',
+        noInstrument: '找不到相符的交易商品。'
+      },
+      ja: {
+        wideMode: 'ワイド表示',
+        phoneMode: 'スマホ表示',
+        platformTagline: 'グローバルトレーディングプラットフォーム',
+        liveGlobalMarkets: '世界市場リアルタイム配信',
+        heroTitle1: '世界と取引し',
+        heroTitle2: '限界なき収益へ',
+        accountBalance: '口座残高',
+        deposit: '入金',
+        quickTrade: '取引',
+        quickMarkets: '市場',
+        quickPortfolio: '資産',
+        quickNews: 'ニュース',
+        quickLanguage: '言語',
+        globalMarkets: 'グローバル市場',
+        viewAll: 'すべて見る',
+        marketSubtitle: 'マルチアセットのリアルタイムレート',
+        searchSymbolPlaceholder: '銘柄検索 (BTC, XAU, AAPL, EUR)...',
+        volumeLot: '取引数量 (Lot):',
+        buyBtn: '買い',
+        upSub: '(上昇)',
+        sellBtn: '売り',
+        downSub: '(下落)',
+        orderBook: '板情報',
+        marketDepth: '市場深度',
+        recentTrades: '歩み値',
+        portfolioTitle: 'ポートフォリオ',
+        newTradeBtn: '+ 新規注文',
+        totalEquity: '有効証拠金',
+        metricBalance: '残高',
+        metricPnl: '評価損益',
+        metricMargin: '必要証拠金',
+        metricFreeMargin: '余剰証拠金',
+        openPositions: '保有ポジション',
+        transactionHistory: '取引履歴',
+        latest: '最新',
+        marketNews: 'マーケットニュース',
+        news1Title: 'ウォール街が上昇、世界市場に楽観論',
+        news1Meta: '2時間前 • グローバル市場',
+        news1Detail: '世界的な流動性期待からS&P500とビットコインが上昇。',
+        news2Title: '金 XAU/USD が強気ゾーンを維持',
+        news2Meta: '4時間前 • コモディティ',
+        news2Detail: '中央銀行の需要により金価格は$2,740以上で推移。',
+        settingsTitle: 'アカウント設定',
+        settingsSubtitle: '言語・セキュリティ・注文設定・デモ管理',
+        languageSectionTitle: '言語と地域 (全16言語)',
+        languageSectionDesc: 'アプリ全体の表示言語を即座に切り替えます',
+        changeBtn: '変更',
+        infraSecurity: 'インフラとセキュリティ',
+        bankSecurity: '銀行レベルのセキュリティ',
+        fastExec: '超高速約定エンジン',
+        support247: '24時間365日サポート',
+        virtualDepositTitle: 'バーチャル資金入金',
+        virtualDepositDesc: 'デモ残高を即座に追加します',
+        oneClickTitle: 'ワンクリック注文',
+        oneClickDesc: '確認ダイアログなしで即座に約定',
+        oneClickUpdated: 'ワンクリック注文設定を更新しました',
+        resetDemoTitle: 'デモ口座リセット',
+        resetDemoDesc: '残高を初期の $25,160.30 に戻す',
+        resetBtn: 'リセット',
+        navHome: 'ホーム',
+        navMarket: '市場',
+        navTrade: '取引',
+        navHistory: '履歴',
+        navSettings: '設定',
+        chooseLanguageTitle: 'アプリの言語を選択',
+        searchLangPlaceholder: '言語を検索 (日本語, English, Indonesia)...',
+        depositModalTitle: '資金入金',
+        depositModalDesc: '即時バーチャル入金額 (USD) を選択または入力してください：',
+        confirmDepositBtn: '即時入金を確定',
+        toastSystemOptimal: '全執行システム正常稼働中 (遅延 12ms)',
+        toastLangChanged: '言語を日本語に変更しました',
+        closeBtn: '決済',
+        noOpenPos: '保有ポジションはありません。',
+        noInstrument: '該当する銘柄が見つかりません。'
+      },
+      ko: {
+        wideMode: '와이드 모드',
+        phoneMode: '모바일 모드',
+        platformTagline: '글로벌 트레이딩 플랫폼',
+        liveGlobalMarkets: '실시간 글로벌 마켓',
+        heroTitle1: '전 세계와 거래하고',
+        heroTitle2: '한계 없는 수익 창출',
+        accountBalance: '계좌 잔고',
+        deposit: '입금',
+        quickTrade: '거래',
+        quickMarkets: '시세',
+        quickPortfolio: '포트폴리오',
+        quickNews: '뉴스',
+        quickLanguage: '언어',
+        globalMarkets: '글로벌 시장',
+        viewAll: '전체 보기',
+        marketSubtitle: '실시간 멀티에셋 시세 및 스프레드',
+        searchSymbolPlaceholder: '심볼 검색 (BTC, XAU, AAPL, EUR)...',
+        volumeLot: '거래량 (Lot):',
+        buyBtn: '매수',
+        upSub: '(상승)',
+        sellBtn: '매도',
+        downSub: '(하락)',
+        orderBook: '호가창',
+        marketDepth: '시장 심도',
+        recentTrades: '체결 내역',
+        portfolioTitle: '포트폴리오',
+        newTradeBtn: '+ 신규 주문',
+        totalEquity: '총 평가자산',
+        metricBalance: '예수금',
+        metricPnl: '평가손익',
+        metricMargin: '사용 증거금',
+        metricFreeMargin: '주문 가능액',
+        openPositions: '보유 포지션',
+        transactionHistory: '거래 내역',
+        latest: '최신순',
+        marketNews: '시장 뉴스',
+        news1Title: '월스트리트 강세, 글로벌 시장 낙관론 확산',
+        news1Meta: '2시간 전 • 글로벌 시장',
+        news1Detail: '글로벌 유동성 기대감에 S&P 500과 비트코인이 동반 상승했습니다.',
+        news2Title: '금 XAU/USD 강세 구간 견고히 유지',
+        news2Meta: '4시간 전 • 원자재',
+        news2Detail: '중앙은행 매수세로 금 가격이 $2,740 이상을 유지하고 있습니다.',
+        settingsTitle: '계정 설정',
+        settingsSubtitle: '언어, 보안, 주문 환경설정 및 데모 관리',
+        languageSectionTitle: '언어 및 지역 (16개 언어 지원)',
+        languageSectionDesc: '전체 인터페이스 언어를 즉시 변경합니다',
+        changeBtn: '변경',
+        infraSecurity: '인프라 및 보안',
+        bankSecurity: '은행급 보안 시스템',
+        fastExec: '초고속 주문 체결',
+        support247: '24/7 글로벌 지원',
+        virtualDepositTitle: '가상 자금 입금',
+        virtualDepositDesc: '데모 잔고를 즉시 충전합니다',
+        oneClickTitle: '원클릭 트레이딩',
+        oneClickDesc: '추가 확인 없이 즉시 주문 체결',
+        oneClickUpdated: '원클릭 트레이딩 설정이 업데이트되었습니다',
+        resetDemoTitle: '데모 계좌 초기화',
+        resetDemoDesc: '잔고를 초기 $25,160.30으로 복원',
+        resetBtn: '초기화',
+        navHome: '홈',
+        navMarket: '시세',
+        navTrade: '거래',
+        navHistory: '내역',
+        navSettings: '설정',
+        chooseLanguageTitle: '앱 언어 선택',
+        searchLangPlaceholder: '언어 검색 (한국어, English, Indonesia)...',
+        depositModalTitle: '자금 입금',
+        depositModalDesc: '즉시 가상 입금액(USD)을 선택하거나 입력하세요:',
+        confirmDepositBtn: '즉시 입금 확인',
+        toastSystemOptimal: '모든 체결 엔진 정상 작동 중 (지연시간 12ms)',
+        toastLangChanged: '언어가 한국어로 변경되었습니다',
+        closeBtn: '청산',
+        noOpenPos: '보유 중인 포지션이 없습니다.',
+        noInstrument: '검색된 종목이 없습니다.'
+      },
+      ar: {
+        wideMode: 'وضع عريض',
+        phoneMode: 'وضع الهاتف',
+        platformTagline: 'منصة التداول العالمية',
+        liveGlobalMarkets: 'الأسواق العالمية المباشرة',
+        heroTitle1: 'تداول عالمياً',
+        heroTitle2: 'اربح بلا حدود',
+        accountBalance: 'رصيد الحساب',
+        deposit: 'إيداع',
+        quickTrade: 'تداول',
+        quickMarkets: 'الأسواق',
+        quickPortfolio: 'المحفظة',
+        quickNews: 'الأخبار',
+        quickLanguage: 'اللغة',
+        globalMarkets: 'الأسواق العالمية',
+        viewAll: 'عرض الكل',
+        marketSubtitle: 'أسعار وفروقات فورية للأصول المتعددة',
+        searchSymbolPlaceholder: 'ابحث عن الرمز (BTC, XAU, AAPL, EUR)...',
+        volumeLot: 'الحجم (لوت):',
+        buyBtn: 'شراء',
+        upSub: '(صعود)',
+        sellBtn: 'بيع',
+        downSub: '(هبوط)',
+        orderBook: 'سجل الأوامر',
+        marketDepth: 'عمق السوق',
+        recentTrades: 'الصفقات',
+        portfolioTitle: 'المحفظة الاستثمارية',
+        newTradeBtn: '+ صفقة جديدة',
+        totalEquity: 'إجمالي السيولة',
+        metricBalance: 'الرصيد',
+        metricPnl: 'الربح/الخسارة',
+        metricMargin: 'الهامش',
+        metricFreeMargin: 'الهامش المتاح',
+        openPositions: 'الصفقات المفتوحة',
+        transactionHistory: 'سجل المعاملات',
+        latest: 'الأحدث',
+        marketNews: 'أخبار السوق',
+        news1Title: 'وول ستريت تنتعش وتفاؤل في الأسواق العالمية',
+        news1Meta: 'منذ ساعتين • الأسواق العالمية',
+        news1Detail: 'ارتفاع مؤشر S&P 500 والبيتكوين وسط تفاؤل بالسيولة العالمية.',
+        news2Title: 'الذهب XAU/USD يحافظ على المنطقة الصاعدة',
+        news2Meta: 'منذ 4 ساعات • السلع',
+        news2Detail: 'طلب البنوك المركزية يبقي أسعار الذهب فوق 2,740 دولار.',
+        settingsTitle: 'إعدادات الحساب',
+        settingsSubtitle: 'اللغة، الأمان، تفضيلات التنفيذ والمحاكاة',
+        languageSectionTitle: 'اللغة والمنطقة (16 لغة)',
+        languageSectionDesc: 'تغيير لغة التطبيق بالكامل فوراً',
+        changeBtn: 'تغيير',
+        infraSecurity: 'البنية التحتية والأمان',
+        bankSecurity: 'أمان بمستوى البنوك',
+        fastExec: 'تنفيذ فائق السرعة',
+        support247: 'دعم على مدار الساعة 24/7',
+        virtualDepositTitle: 'إيداع أموال افتراضية',
+        virtualDepositDesc: 'إضافة رصيد تجريبي فوري',
+        oneClickTitle: 'التداول بنقرة واحدة',
+        oneClickDesc: 'تنفيذ فوري للأوامر دون تأكيد إضافي',
+        oneClickUpdated: 'تم تحديث تفضيل التداول بنقرة واحدة',
+        resetDemoTitle: 'إعادة ضبط الحساب التجريبي',
+        resetDemoDesc: 'استعادة الرصيد إلى 25,160.30$ الأولي',
+        resetBtn: 'إعادة ضبط',
+        navHome: 'الرئيسية',
+        navMarket: 'الأسواق',
+        navTrade: 'تداول',
+        navHistory: 'السجل',
+        navSettings: 'الإعدادات',
+        chooseLanguageTitle: 'اختر لغة التطبيق',
+        searchLangPlaceholder: 'ابحث عن اللغة...',
+        depositModalTitle: 'إيداع الأموال',
+        depositModalDesc: 'اختر أو أدخل مبلغ الإيداع الافتراضي الفوري (USD):',
+        confirmDepositBtn: 'تأكيد الإيداع الفوري',
+        toastSystemOptimal: 'جميع أنظمة التنفيذ تعمل بأعلى كفاءة (12ms)',
+        toastLangChanged: 'تم تغيير اللغة إلى العربية',
+        closeBtn: 'إغلاق',
+        noOpenPos: 'لا توجد صفقات مفتوحة حالياً.',
+        noInstrument: 'لم يتم العثور على أدوات مالية.'
+      },
+      es: {
+        wideMode: 'Modo Ancho',
+        phoneMode: 'Modo Móvil',
+        platformTagline: 'Plataforma Global de Trading',
+        liveGlobalMarkets: 'MERCADOS GLOBALES EN VIVO',
+        heroTitle1: 'Opera Globalmente',
+        heroTitle2: 'Gana Sin Límites',
+        accountBalance: 'Saldo de Cuenta',
+        deposit: 'Depositar',
+        quickTrade: 'Operar',
+        quickMarkets: 'Mercados',
+        quickPortfolio: 'Cartera',
+        quickNews: 'Noticias',
+        quickLanguage: 'Idioma',
+        globalMarkets: 'Mercados Globales',
+        viewAll: 'Ver Todo',
+        marketSubtitle: 'Cotizaciones multi-activo en tiempo real',
+        searchSymbolPlaceholder: 'Buscar símbolo (BTC, XAU, AAPL, EUR)...',
+        volumeLot: 'Volumen (Lote):',
+        buyBtn: 'COMPRAR',
+        upSub: '(SUBE)',
+        sellBtn: 'VENDER',
+        downSub: '(BAJA)',
+        orderBook: 'Libro de Órdenes',
+        marketDepth: 'Profundidad',
+        recentTrades: 'Operaciones',
+        portfolioTitle: 'Portafolio',
+        newTradeBtn: '+ Nueva Orden',
+        totalEquity: 'Patrimonio Total',
+        metricBalance: 'Saldo',
+        metricPnl: 'Ganancia/Pérdida',
+        metricMargin: 'Margen',
+        metricFreeMargin: 'Margen Libre',
+        openPositions: 'Posiciones Abiertas',
+        transactionHistory: 'Historial de Transacciones',
+        latest: 'Recientes',
+        marketNews: 'Noticias del Mercado',
+        news1Title: 'Wall Street Repunta, Optimismo Global',
+        news1Meta: 'Hace 2 horas • Mercados Globales',
+        news1Detail: 'El S&P 500 y Bitcoin suben impulsados por la liquidez global.',
+        news2Title: 'El Oro XAU/USD Se Mantiene Alcista',
+        news2Meta: 'Hace 4 horas • Materias Primas',
+        news2Detail: 'La demanda de bancos centrales sostiene el oro sobre $2,740.',
+        settingsTitle: 'Ajustes de Cuenta',
+        settingsSubtitle: 'Idioma, seguridad, ejecución y cuenta demo',
+        languageSectionTitle: 'Idioma y Región (16 Idiomas)',
+        languageSectionDesc: 'Cambia el idioma de toda la interfaz al instante',
+        changeBtn: 'Cambiar',
+        infraSecurity: 'Infraestructura y Seguridad',
+        bankSecurity: 'Seguridad Nivel Bancario',
+        fastExec: 'Ejecución Ultrarrápida',
+        support247: 'Soporte 24/7',
+        virtualDepositTitle: 'Depósito de Fondos Virtuales',
+        virtualDepositDesc: 'Añadir saldo de simulación al instante',
+        oneClickTitle: 'Trading en Un Clic',
+        oneClickDesc: 'Ejecución instantánea sin confirmación',
+        oneClickUpdated: 'Preferencia de Trading en Un Clic actualizada',
+        resetDemoTitle: 'Reiniciar Cuenta Demo',
+        resetDemoDesc: 'Restaurar saldo inicial a $25,160.30',
+        resetBtn: 'Reiniciar',
+        navHome: 'Inicio',
+        navMarket: 'Mercado',
+        navTrade: 'Operar',
+        navHistory: 'Historial',
+        navSettings: 'Ajustes',
+        chooseLanguageTitle: 'Seleccionar Idioma',
+        searchLangPlaceholder: 'Buscar idioma...',
+        depositModalTitle: 'Depositar Fondos',
+        depositModalDesc: 'Selecciona o ingresa un monto de depósito virtual (USD):',
+        confirmDepositBtn: 'Confirmar Depósito Instantáneo',
+        toastSystemOptimal: 'Sistemas de ejecución óptimos (Latencia 12ms)',
+        toastLangChanged: 'Idioma cambiado a Español',
+        closeBtn: 'Cerrar',
+        noOpenPos: 'Aún no hay posiciones abiertas.',
+        noInstrument: 'No se encontraron instrumentos.'
+      },
+      fr: {
+        wideMode: 'Mode Large',
+        phoneMode: 'Mode Mobile',
+        platformTagline: 'Plateforme Mondiale de Trading',
+        liveGlobalMarkets: 'MARCHÉS MONDIAUX EN DIRECT',
+        heroTitle1: 'Tradez dans le Monde',
+        heroTitle2: 'Gagnez Sans Limites',
+        accountBalance: 'Solde du Compte',
+        deposit: 'Dépôt',
+        quickTrade: 'Trader',
+        quickMarkets: 'Marchés',
+        quickPortfolio: 'Portefeuille',
+        quickNews: 'Actus',
+        quickLanguage: 'Langue',
+        globalMarkets: 'Marchés Mondiaux',
+        viewAll: 'Tout Voir',
+        marketSubtitle: 'Cotations multi-actifs en temps réel',
+        searchSymbolPlaceholder: 'Rechercher un symbole (BTC, XAU, AAPL)...',
+        volumeLot: 'Volume (Lot) :',
+        buyBtn: 'ACHETER',
+        upSub: '(HAUSSE)',
+        sellBtn: 'VENDRE',
+        downSub: '(BAISSE)',
+        orderBook: 'Carnet d’Ordres',
+        marketDepth: 'Profondeur',
+        recentTrades: 'Transactions',
+        portfolioTitle: 'Portefeuille',
+        newTradeBtn: '+ Nouvel Ordre',
+        totalEquity: 'Équité Totale',
+        metricBalance: 'Solde',
+        metricPnl: 'Profit/Perte',
+        metricMargin: 'Marge',
+        metricFreeMargin: 'Marge Libre',
+        openPositions: 'Positions Ouvertes',
+        transactionHistory: 'Historique des Transactions',
+        latest: 'Récent',
+        marketNews: 'Actualités du Marché',
+        news1Title: 'Wall Street Progresse, Optimisme Mondial',
+        news1Meta: 'Il y a 2h • Marchés Mondiaux',
+        news1Detail: 'Le S&P 500 et le Bitcoin grimpent grâce à la liquidité mondiale.',
+        news2Title: 'L’Or XAU/USD Reste en Zone Haussière',
+        news2Meta: 'Il y a 4h • Matières Premières',
+        news2Detail: 'La demande des banques centrales maintient l’or au-dessus de 2 740 $.',
+        settingsTitle: 'Paramètres du Compte',
+        settingsSubtitle: 'Langue, sécurité, exécution et compte démo',
+        languageSectionTitle: 'Langue et Région (16 Langues)',
+        languageSectionDesc: 'Changez instantanément la langue de l’interface',
+        changeBtn: 'Modifier',
+        infraSecurity: 'Infrastructure et Sécurité',
+        bankSecurity: 'Sécurité Niveau Bancaire',
+        fastExec: 'Exécution Ultra-Rapide',
+        support247: 'Support 24h/24 et 7j/7',
+        virtualDepositTitle: 'Dépôt de Fonds Virtuels',
+        virtualDepositDesc: 'Ajouter un solde démo instantané',
+        oneClickTitle: 'Trading en Un Clic',
+        oneClickDesc: 'Exécution immédiate sans confirmation',
+        oneClickUpdated: 'Préférence Trading en Un Clic mise à jour',
+        resetDemoTitle: 'Réinitialiser le Compte Démo',
+        resetDemoDesc: 'Restaurer le solde initial à 25 160,30 $',
+        resetBtn: 'Réinitialiser',
+        navHome: 'Accueil',
+        navMarket: 'Marchés',
+        navTrade: 'Trader',
+        navHistory: 'Historique',
+        navSettings: 'Paramètres',
+        chooseLanguageTitle: 'Choisir la Langue',
+        searchLangPlaceholder: 'Rechercher une langue...',
+        depositModalTitle: 'Déposer des Fonds',
+        depositModalDesc: 'Choisissez ou saisissez un montant de dépôt virtuel (USD) :',
+        confirmDepositBtn: 'Confirmer le Dépôt Instantané',
+        toastSystemOptimal: 'Moteurs d’exécution optimaux (Latence 12ms)',
+        toastLangChanged: 'Langue changée en Français',
+        closeBtn: 'Fermer',
+        noOpenPos: 'Aucune position ouverte pour le moment.',
+        noInstrument: 'Aucun instrument trouvé.'
+      },
+      de: {
+        wideMode: 'Breitbild',
+        phoneMode: 'Handy-Modus',
+        platformTagline: 'Globale Handelsplattform',
+        liveGlobalMarkets: 'GLOBALE LIVE-MÄRKTE',
+        heroTitle1: 'Global Handeln',
+        heroTitle2: 'Grenzenlos Verdienen',
+        accountBalance: 'Kontostand',
+        deposit: 'Einzahlen',
+        quickTrade: 'Handeln',
+        quickMarkets: 'Märkte',
+        quickPortfolio: 'Portfolio',
+        quickNews: 'News',
+        quickLanguage: 'Sprache',
+        globalMarkets: 'Globale Märkte',
+        viewAll: 'Alle ansehen',
+        marketSubtitle: 'Echtzeit-Kurse & Spreads für alle Anlageklassen',
+        searchSymbolPlaceholder: 'Symbol suchen (BTC, XAU, AAPL, EUR)...',
+        volumeLot: 'Volumen (Lot):',
+        buyBtn: 'KAUFEN',
+        upSub: '(HOCH)',
+        sellBtn: 'VERKAUFEN',
+        downSub: '(RUNTER)',
+        orderBook: 'Orderbuch',
+        marketDepth: 'Markttiefe',
+        recentTrades: 'Trades',
+        portfolioTitle: 'Portfolio',
+        newTradeBtn: '+ Neuer Trade',
+        totalEquity: 'Gesamtkapital',
+        metricBalance: 'Kontostand',
+        metricPnl: 'Gewinn/Verlust',
+        metricMargin: 'Margin',
+        metricFreeMargin: 'Freie Margin',
+        openPositions: 'Offene Positionen',
+        transactionHistory: 'Transaktionsverlauf',
+        latest: 'Neueste',
+        marketNews: 'Marktnachrichten',
+        news1Title: 'Wall Street legt zu, globale Märkte optimistisch',
+        news1Meta: 'Vor 2 Std. • Globale Märkte',
+        news1Detail: 'S&P 500 & Bitcoin steigen dank globaler Liquidität.',
+        news2Title: 'Gold XAU/USD behauptet sich in bullischer Zone',
+        news2Meta: 'Vor 4 Std. • Rohstoffe',
+        news2Detail: 'Zentralbankkäufe halten den Goldpreis über 2.740 $.',
+        settingsTitle: 'Kontoeinstellungen',
+        settingsSubtitle: 'Sprache, Sicherheit, Orderausführung & Demo',
+        languageSectionTitle: 'Sprache & Region (16 Sprachen)',
+        languageSectionDesc: 'Sprache der gesamten Oberfläche sofort ändern',
+        changeBtn: 'Ändern',
+        infraSecurity: 'Infrastruktur & Sicherheit',
+        bankSecurity: 'Sicherheit auf Bankniveau',
+        fastExec: 'Ultraschnelle Ausführung',
+        support247: '24/7 Support',
+        virtualDepositTitle: 'Virtuelle Einzahlung',
+        virtualDepositDesc: 'Sofortiges Demo-Guthaben hinzufügen',
+        oneClickTitle: 'One-Click-Trading',
+        oneClickDesc: 'Sofortige Ausführung ohne Rückfrage',
+        oneClickUpdated: 'One-Click-Trading aktualisiert',
+        resetDemoTitle: 'Demokonto zurücksetzen',
+        resetDemoDesc: 'Guthaben auf 25.160,30 $ zurücksetzen',
+        resetBtn: 'Zurücksetzen',
+        navHome: 'Start',
+        navMarket: 'Märkte',
+        navTrade: 'Handeln',
+        navHistory: 'Verlauf',
+        navSettings: 'Einstellungen',
+        chooseLanguageTitle: 'App-Sprache wählen',
+        searchLangPlaceholder: 'Sprache suchen...',
+        depositModalTitle: 'Guthaben einzahlen',
+        depositModalDesc: 'Wählen oder geben Sie einen virtuellen Einzahlungsbetrag (USD) ein:',
+        confirmDepositBtn: 'Sofortige Einzahlung bestätigen',
+        toastSystemOptimal: 'Alle Ausführungssysteme optimal (12ms Latenz)',
+        toastLangChanged: 'Sprache auf Deutsch geändert',
+        closeBtn: 'Schließen',
+        noOpenPos: 'Noch keine offenen Positionen.',
+        noInstrument: 'Kein Instrument gefunden.'
+      },
+      ru: {
+        wideMode: 'Широкий режим',
+        phoneMode: 'Режим телефона',
+        platformTagline: 'Глобальная торговая платформа',
+        liveGlobalMarkets: 'МИРОВЫЕ РЫНКИ ОНЛАЙН',
+        heroTitle1: 'Торгуйте Глобально',
+        heroTitle2: 'Зарабатывайте Без Границ',
+        accountBalance: 'Баланс счета',
+        deposit: 'Пополнить',
+        quickTrade: 'Торги',
+        quickMarkets: 'Рынки',
+        quickPortfolio: 'Портфель',
+        quickNews: 'Новости',
+        quickLanguage: 'Язык',
+        globalMarkets: 'Глобальные рынки',
+        viewAll: 'Все',
+        marketSubtitle: 'Котировки и спреды в реальном времени',
+        searchSymbolPlaceholder: 'Поиск тикера (BTC, XAU, AAPL, EUR)...',
+        volumeLot: 'Объем (Лот):',
+        buyBtn: 'КУПИТЬ',
+        upSub: '(ВВЕРХ)',
+        sellBtn: 'ПРОДАТЬ',
+        downSub: '(ВНИЗ)',
+        orderBook: 'Стакан цен',
+        marketDepth: 'Глубина рынка',
+        recentTrades: 'Сделки',
+        portfolioTitle: 'Портфель',
+        newTradeBtn: '+ Сделка',
+        totalEquity: 'Общий капитал',
+        metricBalance: 'Баланс',
+        metricPnl: 'Прибыль/Убыток',
+        metricMargin: 'Маржа',
+        metricFreeMargin: 'Своб. маржа',
+        openPositions: 'Открытые позиции',
+        transactionHistory: 'История транзакций',
+        latest: 'Новые',
+        marketNews: 'Новости рынка',
+        news1Title: 'Уолл-стрит растет, оптимизм на мировых рынках',
+        news1Meta: '2 часа назад • Мировые рынки',
+        news1Detail: 'S&P 500 и Биткоин растут на фоне глобальной ликвидности.',
+        news2Title: 'Золото XAU/USD удерживается в бычьей зоне',
+        news2Meta: '4 часа назад • Сырьевые товары',
+        news2Detail: 'Спрос центробанков удерживает золото выше $2,740.',
+        settingsTitle: 'Настройки аккаунта',
+        settingsSubtitle: 'Язык, безопасность, исполнение и демо-счет',
+        languageSectionTitle: 'Язык и регион (16 языков)',
+        languageSectionDesc: 'Мгновенная смена языка всего интерфейса',
+        changeBtn: 'Изменить',
+        infraSecurity: 'Инфраструктура и безопасность',
+        bankSecurity: 'Банковский уровень защиты',
+        fastExec: 'Сверхбыстрое исполнение',
+        support247: 'Поддержка 24/7',
+        virtualDepositTitle: 'Виртуальное пополнение',
+        virtualDepositDesc: 'Мгновенно пополнить демо-баланс',
+        oneClickTitle: 'Торговля в один клик',
+        oneClickDesc: 'Мгновенное исполнение без подтверждения',
+        oneClickUpdated: 'Настройка торговли в один клик обновлена',
+        resetDemoTitle: 'Сброс демо-счета',
+        resetDemoDesc: 'Вернуть баланс к начальным $25,160.30',
+        resetBtn: 'Сбросить',
+        navHome: 'Главная',
+        navMarket: 'Рынок',
+        navTrade: 'Торги',
+        navHistory: 'История',
+        navSettings: 'Настройки',
+        chooseLanguageTitle: 'Выберите язык приложения',
+        searchLangPlaceholder: 'Поиск языка...',
+        depositModalTitle: 'Пополнение счета',
+        depositModalDesc: 'Выберите или введите сумму виртуального депозита (USD):',
+        confirmDepositBtn: 'Подтвердить пополнение',
+        toastSystemOptimal: 'Все системы исполнения работают оптимально (12мс)',
+        toastLangChanged: 'Язык изменен на Русский',
+        closeBtn: 'Закрыть',
+        noOpenPos: 'Открытых позиций пока нет.',
+        noInstrument: 'Инструмент не найден.'
+      },
+      th: {
+        wideMode: 'โหมดจอกว้าง',
+        phoneMode: 'โหมดมือถือ',
+        platformTagline: 'แพลตฟอร์มการเทรดระดับโลก',
+        liveGlobalMarkets: 'ตลาดโลกแบบเรียลไทม์',
+        heroTitle1: 'เทรดได้ทั่วโลก',
+        heroTitle2: 'สร้างกำไรไร้ขีดจำกัด',
+        accountBalance: 'ยอดเงินในบัญชี',
+        deposit: 'ฝากเงิน',
+        quickTrade: 'เทรด',
+        quickMarkets: 'ตลาด',
+        quickPortfolio: 'พอร์ต',
+        quickNews: 'ข่าวสาร',
+        quickLanguage: 'ภาษา',
+        globalMarkets: 'ตลาดโลก',
+        viewAll: 'ดูทั้งหมด',
+        marketSubtitle: 'ราคาและสเปรดแบบเรียลไทม์',
+        searchSymbolPlaceholder: 'ค้นหาสัญลักษณ์ (BTC, XAU, AAPL, EUR)...',
+        volumeLot: 'ปริมาณ (Lot):',
+        buyBtn: 'ซื้อ (BUY)',
+        upSub: '(ขึ้น)',
+        sellBtn: 'ขาย (SELL)',
+        downSub: '(ลง)',
+        orderBook: 'สมุดคำสั่งซื้อขาย',
+        marketDepth: 'ความลึกตลาด',
+        recentTrades: 'รายการเทรด',
+        portfolioTitle: 'พอร์ตโฟลิโอ',
+        newTradeBtn: '+ เทรดใหม่',
+        totalEquity: 'อิควิตี้รวม',
+        metricBalance: 'ยอดเงิน',
+        metricPnl: 'กำไร/ขาดทุน',
+        metricMargin: 'มาร์จิ้น',
+        metricFreeMargin: 'มาร์จิ้นคงเหลือ',
+        openPositions: 'สถานะที่เปิดอยู่',
+        transactionHistory: 'ประวัติธุรกรรม',
+        latest: 'ล่าสุด',
+        marketNews: 'ข่าวตลาด',
+        news1Title: 'วอลล์สตรีทปรับตัวขึ้น ตลาดโลกสดใส',
+        news1Meta: '2 ชั่วโมงที่แล้ว • ตลาดโลก',
+        news1Detail: 'ดัชนี S&P 500 และ Bitcoin ปรับตัวขึ้นตามสภาพคล่องโลก',
+        news2Title: 'ทองคำ XAU/USD ยืนเหนือโซนขาขึ้นอย่างแข็งแกร่ง',
+        news2Meta: '4 ชั่วโมงที่แล้ว • สินค้าโภคภัณฑ์',
+        news2Detail: 'แรงซื้อจากธนาคารกลางหนุนราคาทองคำเหนือ $2,740',
+        settingsTitle: 'ตั้งค่าบัญชี',
+        settingsSubtitle: 'ภาษา ความปลอดภัย การส่งคำสั่ง และบัญชีทดลอง',
+        languageSectionTitle: 'ภาษาและภูมิภาค (16 ภาษา)',
+        languageSectionDesc: 'เปลี่ยนภาษาของแอปทั้งหมดได้ทันที',
+        changeBtn: 'เปลี่ยน',
+        infraSecurity: 'โครงสร้างพื้นฐานและความปลอดภัย',
+        bankSecurity: 'ความปลอดภัยระดับธนาคาร',
+        fastExec: 'ส่งคำสั่งรวดเร็วพิเศษ',
+        support247: 'บริการช่วยเหลือ 24/7',
+        virtualDepositTitle: 'ฝากเงินจำลอง',
+        virtualDepositDesc: 'เพิ่มยอดเงินทดลองเทรดทันที',
+        oneClickTitle: 'เทรดในคลิกเดียว',
+        oneClickDesc: 'ส่งคำสั่งทันทีโดยไม่ต้องยืนยันซ้ำ',
+        oneClickUpdated: 'อัปเดตการตั้งค่าเทรดในคลิกเดียวแล้ว',
+        resetDemoTitle: 'รีเซ็ตบัญชีทดลอง',
+        resetDemoDesc: 'คืนค่ายอดเงินเริ่มต้น $25,160.30',
+        resetBtn: 'รีเซ็ต',
+        navHome: 'หน้าหลัก',
+        navMarket: 'ตลาด',
+        navTrade: 'เทรด',
+        navHistory: 'ประวัติ',
+        navSettings: 'ตั้งค่า',
+        chooseLanguageTitle: 'เลือกภาษาของแอป',
+        searchLangPlaceholder: 'ค้นหาภาษา...',
+        depositModalTitle: 'ฝากเงินเข้าบัญชี',
+        depositModalDesc: 'เลือกหรือระบุจำนวนเงินฝากจำลอง (USD):',
+        confirmDepositBtn: 'ยืนยันการฝากเงินทันที',
+        toastSystemOptimal: 'ระบบส่งคำสั่งทำงานเต็มประสิทธิภาพ (12ms)',
+        toastLangChanged: 'เปลี่ยนภาษาเป็นภาษาไทยแล้ว',
+        closeBtn: 'ปิดสถานะ',
+        noOpenPos: 'ยังไม่มีสถานะที่เปิดอยู่',
+        noInstrument: 'ไม่พบสินทรัพย์ที่ค้นหา'
+      },
+      vi: {
+        wideMode: 'Chế độ rộng',
+        phoneMode: 'Chế độ điện thoại',
+        platformTagline: 'Nền tảng Giao dịch Toàn cầu',
+        liveGlobalMarkets: 'THỊ TRƯỜNG TOÀN CẦU TRỰC TIẾP',
+        heroTitle1: 'Giao dịch Toàn cầu',
+        heroTitle2: 'Lợi nhuận Không Giới hạn',
+        accountBalance: 'Số dư Tài khoản',
+        deposit: 'Nạp tiền',
+        quickTrade: 'Giao dịch',
+        quickMarkets: 'Thị trường',
+        quickPortfolio: 'Danh mục',
+        quickNews: 'Tin tức',
+        quickLanguage: 'Ngôn ngữ',
+        globalMarkets: 'Thị trường Toàn cầu',
+        viewAll: 'Xem tất cả',
+        marketSubtitle: 'Báo giá đa tài sản & chênh lệch thời gian thực',
+        searchSymbolPlaceholder: 'Tìm mã (BTC, XAU, AAPL, EUR)...',
+        volumeLot: 'Khối lượng (Lot):',
+        buyBtn: 'MUA',
+        upSub: '(TĂNG)',
+        sellBtn: 'BÁN',
+        downSub: '(GIẢM)',
+        orderBook: 'Sổ lệnh',
+        marketDepth: 'Độ sâu thị trường',
+        recentTrades: 'Khớp lệnh',
+        portfolioTitle: 'Danh mục đầu tư',
+        newTradeBtn: '+ Lệnh mới',
+        totalEquity: 'Tổng Tài sản',
+        metricBalance: 'Số dư',
+        metricPnl: 'Lãi/Lỗ',
+        metricMargin: 'Ký quỹ',
+        metricFreeMargin: 'Ký quỹ dư',
+        openPositions: 'Vị thế đang mở',
+        transactionHistory: 'Lịch sử Giao dịch',
+        latest: 'Mới nhất',
+        marketNews: 'Tin tức Thị trường',
+        news1Title: 'Phố Wall khởi sắc, thị trường toàn cầu lạc quan',
+        news1Meta: '2 giờ trước • Thị trường Toàn cầu',
+        news1Detail: 'Chỉ số S&P 500 & Bitcoin tăng mạnh nhờ thanh khoản toàn cầu.',
+        news2Title: 'Vàng XAU/USD giữ vững vùng tăng giá',
+        news2Meta: '4 giờ trước • Hàng hóa',
+        news2Detail: 'Nhu cầu từ ngân hàng trung ương giữ giá vàng trên $2,740.',
+        settingsTitle: 'Cài đặt Tài khoản',
+        settingsSubtitle: 'Ngôn ngữ, bảo mật, khớp lệnh & tài khoản demo',
+        languageSectionTitle: 'Ngôn ngữ & Khu vực (16 Ngôn ngữ)',
+        languageSectionDesc: 'Thay đổi ngôn ngữ toàn bộ ứng dụng ngay lập tức',
+        changeBtn: 'Đổi',
+        infraSecurity: 'Hạ tầng & Bảo mật',
+        bankSecurity: 'Bảo mật Cấp Ngân hàng',
+        fastExec: 'Khớp lệnh Siêu tốc',
+        support247: 'Hỗ trợ 24/7',
+        virtualDepositTitle: 'Nạp Tiền Ảo',
+        virtualDepositDesc: 'Thêm số dư mô phỏng ngay lập tức',
+        oneClickTitle: 'Giao dịch Một chạm',
+        oneClickDesc: 'Khớp lệnh ngay không cần xác nhận lại',
+        oneClickUpdated: 'Đã cập nhật Giao dịch Một chạm',
+        resetDemoTitle: 'Đặt lại Tài khoản Demo',
+        resetDemoDesc: 'Khôi phục số dư về $25,160.30 ban đầu',
+        resetBtn: 'Đặt lại',
+        navHome: 'Trang chủ',
+        navMarket: 'Thị trường',
+        navTrade: 'Giao dịch',
+        navHistory: 'Lịch sử',
+        navSettings: 'Cài đặt',
+        chooseLanguageTitle: 'Chọn Ngôn ngữ Ứng dụng',
+        searchLangPlaceholder: 'Tìm kiếm ngôn ngữ...',
+        depositModalTitle: 'Nạp Tiền',
+        depositModalDesc: 'Chọn hoặc nhập số tiền nạp ảo tức thì (USD):',
+        confirmDepositBtn: 'Xác nhận Nạp Tiền Ngay',
+        toastSystemOptimal: 'Hệ thống khớp lệnh hoạt động tối ưu (12ms)',
+        toastLangChanged: 'Đã chuyển ngôn ngữ sang Tiếng Việt',
+        closeBtn: 'Đóng',
+        noOpenPos: 'Chưa có vị thế nào đang mở.',
+        noInstrument: 'Không tìm thấy công cụ giao dịch.'
+      },
+      hi: {
+        wideMode: 'चौड़ा मोड',
+        phoneMode: 'फ़ोन मोड',
+        platformTagline: 'ग्लोबल ट्रेडिंग प्लेटफॉर्म',
+        liveGlobalMarkets: 'लाइव ग्लोबल मार्केट्स',
+        heroTitle1: 'विश्व स्तर पर ट्रेड करें',
+        heroTitle2: 'बिना सीमा के कमाएं',
+        accountBalance: 'खाता शेष',
+        deposit: 'जमा करें',
+        quickTrade: 'ट्रेड',
+        quickMarkets: 'बाज़ार',
+        quickPortfolio: 'पोर्टफोलियो',
+        quickNews: 'समाचार',
+        quickLanguage: 'भाषा',
+        globalMarkets: 'वैश्विक बाज़ार',
+        viewAll: 'सभी देखें',
+        marketSubtitle: 'रियल-टाइम मल्टी-एसेट भाव और स्प्रेड',
+        searchSymbolPlaceholder: 'प्रतीक खोजें (BTC, XAU, AAPL, EUR)...',
+        volumeLot: 'मात्रा (Lot):',
+        buyBtn: 'खरीदें',
+        upSub: '(ऊपर)',
+        sellBtn: 'बेचें',
+        downSub: '(नीचे)',
+        orderBook: 'ऑर्डर बुक',
+        marketDepth: 'मार्केट डेप्थ',
+        recentTrades: 'ट्रेड्स',
+        portfolioTitle: 'पोर्टफोलियो',
+        newTradeBtn: '+ नया ट्रेड',
+        totalEquity: 'कुल इक्विटी',
+        metricBalance: 'बैलेंस',
+        metricPnl: 'लाभ/हानि',
+        metricMargin: 'मार्जिन',
+        metricFreeMargin: 'फ्री मार्जिन',
+        openPositions: 'खुली पोजीशन',
+        transactionHistory: 'लेनदेन इतिहास',
+        latest: 'नवीनतम',
+        marketNews: 'बाज़ार समाचार',
+        news1Title: 'वॉल स्ट्रीट में तेजी, वैश्विक बाज़ार उत्साहित',
+        news1Meta: '2 घंटे पहले • वैश्विक बाज़ार',
+        news1Detail: 'वैश्विक तरलता के चलते S&P 500 और बिटकॉइन में मजबूती।',
+        news2Title: 'सोना XAU/USD तेजी के क्षेत्र में मजबूत',
+        news2Meta: '4 घंटे पहले • कमोडिटी',
+        news2Detail: 'केंद्रीय बैंकों की मांग से सोना $2,740 के ऊपर बना हुआ है।',
+        settingsTitle: 'खाता सेटिंग्स',
+        settingsSubtitle: 'भाषा, सुरक्षा, ऑर्डर प्राथमिकताएं और डेमो',
+        languageSectionTitle: 'भाषा और क्षेत्र (16 भाषाएं)',
+        languageSectionDesc: 'पूरे ऐप की भाषा तुरंत बदलें',
+        changeBtn: 'बदलें',
+        infraSecurity: 'इंफ्रास्ट्रक्चर और सुरक्षा',
+        bankSecurity: 'बैंक-स्तरीय सुरक्षा',
+        fastExec: 'अल्ट्रा फास्ट निष्पादन',
+        support247: '24/7 सहायता',
+        virtualDepositTitle: 'वर्चुअल फंड जमा',
+        virtualDepositDesc: 'तुरंत डेमो बैलेंस जोड़ें',
+        oneClickTitle: 'वन-क्लिक ट्रेडिंग',
+        oneClickDesc: 'बिना दोबारा पुष्टि के तुरंत ऑर्डर',
+        oneClickUpdated: 'वन-क्लिक ट्रेडिंग प्राथमिकता अपडेट की गई',
+        resetDemoTitle: 'डेमो खाता रीसेट करें',
+        resetDemoDesc: 'बैलेंस को शुरुआती $25,160.30 पर वापस लाएं',
+        resetBtn: 'रीसेट',
+        navHome: 'होम',
+        navMarket: 'बाज़ार',
+        navTrade: 'ट्रेड',
+        navHistory: 'इतिहास',
+        navSettings: 'सेटिंग्स',
+        chooseLanguageTitle: 'ऐप की भाषा चुनें',
+        searchLangPlaceholder: 'भाषा खोजें...',
+        depositModalTitle: 'फंड जमा करें',
+        depositModalDesc: 'तत्काल वर्चुअल जमा राशि (USD) चुनें या दर्ज करें:',
+        confirmDepositBtn: 'तत्काल जमा की पुष्टि करें',
+        toastSystemOptimal: 'सभी निष्पादन इंजन अनुकूल हैं (12ms)',
+        toastLangChanged: 'भाषा बदलकर हिन्दी कर दी गई है',
+        closeBtn: 'बंद करें',
+        noOpenPos: 'अभी कोई खुली पोजीशन नहीं है।',
+        noInstrument: 'कोई इंस्ट्रूमेंट नहीं मिला।'
+      },
+      pt: {
+        wideMode: 'Modo Amplo',
+        phoneMode: 'Modo Celular',
+        platformTagline: 'Plataforma Global de Trading',
+        liveGlobalMarkets: 'MERCADOS GLOBAIS AO VIVO',
+        heroTitle1: 'Opere Globalmente',
+        heroTitle2: 'Lucre Sem Limites',
+        accountBalance: 'Saldo da Conta',
+        deposit: 'Depositar',
+        quickTrade: 'Operar',
+        quickMarkets: 'Mercados',
+        quickPortfolio: 'Carteira',
+        quickNews: 'Notícias',
+        quickLanguage: 'Idioma',
+        globalMarkets: 'Mercados Globais',
+        viewAll: 'Ver Tudo',
+        marketSubtitle: 'Cotações multi-ativos e spreads em tempo real',
+        searchSymbolPlaceholder: 'Buscar ativo (BTC, XAU, AAPL, EUR)...',
+        volumeLot: 'Volume (Lote):',
+        buyBtn: 'COMPRAR',
+        upSub: '(ALTA)',
+        sellBtn: 'VENDER',
+        downSub: '(BAIXA)',
+        orderBook: 'Livro de Ordens',
+        marketDepth: 'Profundidade',
+        recentTrades: 'Negócios',
+        portfolioTitle: 'Portfólio',
+        newTradeBtn: '+ Nova Ordem',
+        totalEquity: 'Patrimônio Total',
+        metricBalance: 'Saldo',
+        metricPnl: 'Lucro/Prejuízo',
+        metricMargin: 'Margem',
+        metricFreeMargin: 'Margem Livre',
+        openPositions: 'Posições Abertas',
+        transactionHistory: 'Histórico de Transações',
+        latest: 'Recentes',
+        marketNews: 'Notícias do Mercado',
+        news1Title: 'Wall Street Avança, Otimismo Global',
+        news1Meta: 'Há 2 horas • Mercados Globais',
+        news1Detail: 'S&P 500 e Bitcoin sobem com otimismo de liquidez global.',
+        news2Title: 'Ouro XAU/USD Segue Firme em Alta',
+        news2Meta: 'Há 4 horas • Commodities',
+        news2Detail: 'Demanda de bancos centrais mantém ouro acima de $2,740.',
+        settingsTitle: 'Configurações da Conta',
+        settingsSubtitle: 'Idioma, segurança, execução e conta demo',
+        languageSectionTitle: 'Idioma e Região (16 Idiomas)',
+        languageSectionDesc: 'Altere o idioma de toda a interface instantaneamente',
+        changeBtn: 'Alterar',
+        infraSecurity: 'Infraestrutura e Segurança',
+        bankSecurity: 'Segurança Nível Bancário',
+        fastExec: 'Execução Ultrarrápida',
+        support247: 'Suporte 24/7',
+        virtualDepositTitle: 'Depósito de Fundos Virtuais',
+        virtualDepositDesc: 'Adicionar saldo de simulação instantâneo',
+        oneClickTitle: 'Trading em Um Clique',
+        oneClickDesc: 'Execução instantânea sem confirmação',
+        oneClickUpdated: 'Preferência de Trading em Um Clique atualizada',
+        resetDemoTitle: 'Resetar Conta Demo',
+        resetDemoDesc: 'Restaurar saldo inicial para $25,160.30',
+        resetBtn: 'Resetar',
+        navHome: 'Início',
+        navMarket: 'Mercado',
+        navTrade: 'Operar',
+        navHistory: 'Histórico',
+        navSettings: 'Ajustes',
+        chooseLanguageTitle: 'Escolher Idioma do App',
+        searchLangPlaceholder: 'Pesquisar idioma...',
+        depositModalTitle: 'Depositar Fundos',
+        depositModalDesc: 'Escolha ou digite o valor do depósito virtual (USD):',
+        confirmDepositBtn: 'Confirmar Depósito Instantâneo',
+        toastSystemOptimal: 'Motores de execução ideais (Latência 12ms)',
+        toastLangChanged: 'Idioma alterado para Português',
+        closeBtn: 'Fechar',
+        noOpenPos: 'Nenhuma posição aberta ainda.',
+        noInstrument: 'Nenhum instrumento encontrado.'
+      }
+    };
+
+    function t(key) {
+      const dict = TRANSLATIONS[state.lang] || TRANSLATIONS.id;
+      return dict[key] || TRANSLATIONS.en[key] || TRANSLATIONS.id[key] || key;
+    }
+
     // -------------------- 1. INITIAL STATE & MARKET DATA --------------------
-    const INITIAL_CASH_BALANCE = 25160.30; // + $620.20 initial floating P&L = $25,780.50 Equity
+    const INITIAL_CASH_BALANCE = 25160.30;
 
     const ASSETS = [
       {
@@ -790,7 +2084,7 @@
         high24h: 68750.00,
         low24h: 65820.40,
         volume: '42.8B',
-        contractSize: 1, // 1 BTC per 1.0 lot
+        contractSize: 1,
         color: '#f59e0b',
         iconBg: 'bg-amber-500',
         iconHtml: '<i class="fa-brands fa-bitcoin text-white"></i>',
@@ -902,6 +2196,7 @@
     ];
 
     let state = {
+      lang: localStorage.getItem('trading_evs_lang') || 'id',
       activeTab: 'beranda',
       hideBalance: false,
       cashBalance: INITIAL_CASH_BALANCE,
@@ -912,18 +2207,16 @@
       showRSI: true,
       activeOrderTab: 'orderbook',
       isExpandedLayout: false,
-      // Open positions initialized with BTC/USDT Buy position matching screenshot
       openPositions: [
         {
           id: 'POS-1001',
           symbol: 'BTC/USDT',
           side: 'BUY',
           lot: 0.10,
-          entryPrice: 61248.12, // Yields +$620.20 at 67,450.12
+          entryPrice: 61248.12,
           openTime: '28 Nov 2026 19:15'
         }
       ],
-      // Transaction history initialized matching second reference screenshot
       history: [
         {
           id: 'HIS-903',
@@ -957,13 +2250,110 @@
       crosshair: null
     };
 
+    // -------------------- LANGUAGE SYSTEM FUNCTIONS --------------------
+    function openLanguageModal() {
+      document.getElementById('languageSearchInput').value = '';
+      renderLanguageList();
+      document.getElementById('languageModal').classList.remove('hidden');
+    }
+
+    function closeLanguageModal() {
+      document.getElementById('languageModal').classList.add('hidden');
+    }
+
+    function renderLanguageList() {
+      const q = (document.getElementById('languageSearchInput')?.value || '').toLowerCase();
+      const filtered = LANGUAGES.filter(l =>
+        l.native.toLowerCase().includes(q) ||
+        l.english.toLowerCase().includes(q) ||
+        l.region.toLowerCase().includes(q) ||
+        l.code.toLowerCase().includes(q)
+      );
+
+      const container = document.getElementById('languageListContainer');
+      container.innerHTML = filtered.map(lang => {
+        const isSelected = state.lang === lang.code;
+        return `
+          <button onclick="setLanguage('${lang.code}')" class="w-full p-3 rounded-2xl border flex items-center justify-between transition cursor-pointer ${
+            isSelected
+              ? 'bg-emeraldNeon/15 border-emeraldNeon text-white shadow-neon-green'
+              : 'bg-[#080e19] hover:bg-[#111c30] border-[#18263e] text-slate-200'
+          }">
+            <div class="flex items-center gap-3 text-left">
+              <span class="text-2xl leading-none">${lang.flag}</span>
+              <div>
+                <div class="text-xs font-extrabold ${isSelected ? 'text-emeraldNeon' : 'text-white'}">${lang.native}</div>
+                <div class="text-[10px] text-slate-400">${lang.english} • ${lang.region}</div>
+              </div>
+            </div>
+            ${
+              isSelected
+                ? '<span class="w-6 h-6 rounded-full bg-emeraldNeon text-[#04140b] flex items-center justify-center text-xs font-black"><i class="fa-solid fa-check"></i></span>'
+                : '<span class="text-[10px] font-mono uppercase text-slate-500">' + lang.code + '</span>'
+            }
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setLanguage(langCode) {
+      const langObj = LANGUAGES.find(l => l.code === langCode);
+      if (!langObj) return;
+
+      state.lang = langCode;
+      localStorage.setItem('trading_evs_lang', langCode);
+
+      // Update HTML lang and direction (RTL support for Arabic)
+      document.documentElement.lang = langCode;
+      const appShell = document.getElementById('appShell');
+      appShell.setAttribute('dir', langObj.dir);
+
+      // Update Header & Settings indicators
+      document.getElementById('headerLangFlag').textContent = langObj.flag;
+      document.getElementById('headerLangCode').textContent = langObj.code.toUpperCase();
+      document.getElementById('settingsActiveLangFlag').textContent = langObj.flag;
+      document.getElementById('settingsActiveLangNative').textContent = langObj.native;
+      document.getElementById('settingsActiveLangSub').textContent = `${langObj.english} • ${langObj.region}`;
+
+      // Highlight quick pills in settings
+      document.querySelectorAll('.quick-lang-pill').forEach(btn => {
+        if (btn.dataset.lang === langCode) {
+          btn.classList.add('border-emeraldNeon', 'bg-emeraldNeon/15', 'text-emeraldNeon');
+          btn.classList.remove('border-[#1a273d]', 'bg-[#080e19]', 'text-slate-200');
+        } else {
+          btn.classList.remove('border-emeraldNeon', 'bg-emeraldNeon/15', 'text-emeraldNeon');
+          btn.classList.add('border-[#1a273d]', 'bg-[#080e19]', 'text-slate-200');
+        }
+      });
+
+      applyTranslations();
+      renderOpenPositions();
+      renderMarketPage();
+      closeLanguageModal();
+      showToast(t('toastLangChanged'), 'success');
+    }
+
+    function applyTranslations() {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.textContent = t(key);
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        el.setAttribute('placeholder', t(key));
+      });
+
+      const layoutLbl = document.getElementById('layoutToggleLabel');
+      if (layoutLbl) {
+        layoutLbl.textContent = state.isExpandedLayout ? t('phoneMode') : t('wideMode');
+      }
+    }
+
     // -------------------- 2. CANDLESTICK DATA GENERATOR --------------------
     function generateInitialCandles(asset, count = 48) {
-      const candles = [];
       let currentClose = asset.price;
       const volatility = asset.price * 0.0028;
-
-      // Build backwards from current price so the last candle matches live price
       const temp = [];
       for (let i = 0; i < count; i++) {
         const change = (Math.random() - 0.48) * volatility;
@@ -1039,12 +2429,10 @@
     function switchTab(tabName, scrollToNews = false) {
       state.activeTab = tabName;
 
-      // Toggle views
       document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
       const activeEl = document.getElementById(`view-${tabName}`);
       if (activeEl) activeEl.classList.remove('hidden');
 
-      // Update bottom nav highlights
       ['beranda', 'market', 'riwayat', 'pengaturan'].forEach(t => {
         const btn = document.getElementById(`nav-${t}`);
         if (!btn) return;
@@ -1081,12 +2469,12 @@
         shell.classList.remove('phone-mode');
         shell.classList.add('expanded-mode');
         toolbar.style.maxWidth = '1120px';
-        label.textContent = 'Mode Ponsel';
+        label.textContent = t('phoneMode');
       } else {
         shell.classList.remove('expanded-mode');
         shell.classList.add('phone-mode');
         toolbar.style.maxWidth = '440px';
-        label.textContent = 'Mode Lebar';
+        label.textContent = t('wideMode');
       }
 
       if (state.activeTab === 'trade') {
@@ -1115,7 +2503,7 @@
         const diff = pos.side === 'BUY' ? (asset.price - pos.entryPrice) : (pos.entryPrice - asset.price);
         const pnl = diff * pos.lot * asset.contractSize;
         floatingPnl += pnl;
-        usedMargin += (asset.price * pos.lot * asset.contractSize) / 100; // 1:100 leverage
+        usedMargin += (asset.price * pos.lot * asset.contractSize) / 100;
       });
 
       const equity = state.cashBalance + floatingPnl;
@@ -1128,7 +2516,6 @@
     function updateFinancialUI() {
       const { equity, floatingPnl, usedMargin, freeMargin, equityPct } = calculatePortfolioMetrics();
 
-      // Home Balance
       const homeBalEl = document.getElementById('homeBalanceDisplay');
       const homePnlEl = document.getElementById('homePnlDisplay');
       const portEqEl = document.getElementById('portfolioEquityDisplay');
@@ -1150,7 +2537,6 @@
       portPctEl.className = `flex items-center gap-1 text-xs font-bold font-mono mt-1 ${isPos ? 'text-emeraldNeon' : 'text-crimsonNeon'}`;
       portPctEl.innerHTML = `<i class="fa-solid ${isPos ? 'fa-caret-up' : 'fa-caret-down'}"></i><span>${sign}${equityPct.toFixed(2)}%</span>`;
 
-      // 4 Mini Cards
       document.getElementById('metricBalance').textContent = state.hideBalance ? '••••' : formatCurrency(state.cashBalance);
       const metricPnlEl = document.getElementById('metricPnl');
       metricPnlEl.textContent = `${sign}${formatCurrency(floatingPnl)}`;
@@ -1158,7 +2544,6 @@
       document.getElementById('metricMargin').textContent = formatCurrency(usedMargin);
       document.getElementById('metricFreeMargin').textContent = formatCurrency(freeMargin);
 
-      // Badges
       document.getElementById('openPosCount').textContent = state.openPositions.length;
       const badge = document.getElementById('navPosBadge');
       if (state.openPositions.length > 0) {
@@ -1191,13 +2576,13 @@
     function confirmDeposit() {
       const val = parseFloat(document.getElementById('depositAmountInput').value);
       if (isNaN(val) || val <= 0) {
-        showToast('Masukkan nominal deposit yang valid', 'error');
+        showToast('Invalid amount', 'error');
         return;
       }
       state.cashBalance += val;
       updateFinancialUI();
       closeDepositModal();
-      showToast(`Deposit ${formatCurrency(val)} berhasil ditambahkan!`, 'success');
+      showToast(`+${formatCurrency(val)} (${t('deposit')})`, 'success');
     }
 
     function resetDemoAccount() {
@@ -1214,7 +2599,7 @@
       ];
       renderOpenPositions();
       updateFinancialUI();
-      showToast('Akun demo berhasil di-reset ke saldo awal', 'info');
+      showToast(`${t('resetDemoTitle')} ✓`, 'info');
     }
 
     // -------------------- 6. RENDER HOME & MARKET LISTS --------------------
@@ -1225,7 +2610,7 @@
         const isPos = asset.changePct >= 0;
         const pctStr = `${isPos ? '+' : ''}${asset.changePct.toFixed(2)}%`;
         return `
-          <div onclick="openAssetInTrade('${asset.symbol}')" id="home-row-${asset.symbol.replace('/', '-')}" class="flex items-center justify-between px-3.5 py-2.5 hover:bg-[#111c30] transition cursor-pointer">
+          <div onclick="openAssetInTrade('${asset.symbol}')" class="flex items-center justify-between px-3.5 py-2.5 hover:bg-[#111c30] transition cursor-pointer">
             <div class="flex items-center gap-2.5 min-w-[115px]">
               <div class="w-7 h-7 rounded-full ${asset.iconBg} flex items-center justify-center text-xs shrink-0 shadow">
                 ${asset.iconHtml}
@@ -1282,7 +2667,7 @@
 
       const container = document.getElementById('fullMarketList');
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="text-center py-10 text-xs text-slate-500">Instrumen tidak ditemukan.</div>`;
+        container.innerHTML = `<div class="text-center py-10 text-xs text-slate-500">${t('noInstrument')}</div>`;
         return;
       }
 
@@ -1388,7 +2773,7 @@
       if (!asset) return;
       asset.favorite = !asset.favorite;
       updateTradeHeader();
-      showToast(asset.favorite ? `${asset.symbol} ditambahkan ke Favorit` : `${asset.symbol} dihapus dari Favorit`, 'info');
+      showToast(`${asset.symbol} ★`, 'info');
     }
 
     function toggleIndicator(type) {
@@ -1424,7 +2809,7 @@
       const lot = parseFloat(document.getElementById('lotSizeInput').value);
 
       if (!asset || isNaN(lot) || lot <= 0) {
-        showToast('Ukuran lot tidak valid', 'error');
+        showToast('Invalid Lot', 'error');
         return;
       }
 
@@ -1432,7 +2817,7 @@
       const { freeMargin } = calculatePortfolioMetrics();
 
       if (requiredMargin > freeMargin) {
-        showToast('Free Margin tidak mencukupi untuk membuka posisi ini', 'error');
+        showToast('Insufficient Free Margin', 'error');
         return;
       }
 
@@ -1450,7 +2835,7 @@
 
       renderOpenPositions();
       updateFinancialUI();
-      showToast(`Order ${side} ${lot.toFixed(2)} lot ${asset.symbol} @ ${formatAssetPrice(asset.price, asset.decimals)} berhasil!`, 'success');
+      showToast(`${side} ${lot.toFixed(2)} lot ${asset.symbol} @ ${formatAssetPrice(asset.price, asset.decimals)}`, 'success');
     }
 
     function closePosition(posId) {
@@ -1483,7 +2868,7 @@
       updateFinancialUI();
 
       const sign = realizedPnl >= 0 ? '+' : '';
-      showToast(`Posisi ${pos.symbol} ditutup (${sign}${formatCurrency(realizedPnl)})`, realizedPnl >= 0 ? 'success' : 'info');
+      showToast(`${pos.symbol} (${sign}${formatCurrency(realizedPnl)})`, realizedPnl >= 0 ? 'success' : 'info');
     }
 
     // -------------------- 8. ORDER BOOK, DEPTH & TRADES TABS --------------------
@@ -1598,7 +2983,7 @@
       if (state.openPositions.length === 0) {
         container.innerHTML = `
           <div class="rounded-2xl bg-[#0c1422] border border-[#1a273d] p-4 text-center text-xs text-slate-400">
-            Belum ada posisi terbuka. Klik <strong class="text-emeraldNeon">BUY</strong> atau <strong class="text-crimsonNeon">SELL</strong> di menu Trade.
+            ${t('noOpenPos')}
           </div>
         `;
         return;
@@ -1608,7 +2993,7 @@
         const asset = ASSETS.find(a => a.symbol === pos.symbol) || ASSETS[0];
         const diff = pos.side === 'BUY' ? (asset.price - pos.entryPrice) : (pos.entryPrice - asset.price);
         const pnl = diff * pos.lot * asset.contractSize;
-        const pct = (diff / pos.entryPrice) * 100 * 100; // leveraged %
+        const pct = (diff / pos.entryPrice) * 100 * 100;
         const isPos = pnl >= 0;
         const sign = isPos ? '+' : '';
 
@@ -1641,7 +3026,7 @@
                 </div>
               </div>
               <button onclick="closePosition('${pos.id}')" class="px-2.5 py-1.5 rounded-xl bg-[#162338] hover:bg-crimsonNeon hover:text-white text-slate-200 text-[10px] font-bold transition cursor-pointer">
-                Close
+                ${t('closeBtn')}
               </button>
             </div>
           </div>
@@ -1752,7 +3137,6 @@
       const mainChartH = height - bottomAxisH - rsiHeight - 8;
       const plotW = width - rightAxisW;
 
-      // Min/Max price
       let minP = Infinity, maxP = -Infinity, maxVol = 0;
       candles.forEach(c => {
         if (c.low < minP) minP = c.low;
@@ -1766,7 +3150,6 @@
 
       const priceToY = p => 8 + ((maxP - p) / priceRange) * (mainChartH - 12);
 
-      // 1. Horizontal Grid & Right Price Axis Labels
       ctx.strokeStyle = '#131e30';
       ctx.lineWidth = 1;
       ctx.font = '10px "JetBrains Mono", monospace';
@@ -1785,7 +3168,6 @@
         ctx.fillText(formatAssetPrice(p, asset.decimals), plotW + 6, y + 3);
       }
 
-      // 2. Volume Bars at bottom of main chart
       const stepX = plotW / candles.length;
       const candleW = Math.max(3, stepX * 0.62);
 
@@ -1797,7 +3179,6 @@
         ctx.fillRect(x - candleW / 2, mainChartH - volH, candleW, volH);
       });
 
-      // 3. Candlesticks
       candles.forEach((c, idx) => {
         const x = idx * stepX + stepX / 2;
         const isBull = c.close >= c.open;
@@ -1808,7 +3189,6 @@
         const yOpen = priceToY(c.open);
         const yClose = priceToY(c.close);
 
-        // Wick
         ctx.strokeStyle = color;
         ctx.lineWidth = 1.2;
         ctx.beginPath();
@@ -1816,14 +3196,12 @@
         ctx.lineTo(x, yLow);
         ctx.stroke();
 
-        // Body
         ctx.fillStyle = color;
         const bodyTop = Math.min(yOpen, yClose);
         const bodyH = Math.max(2, Math.abs(yClose - yOpen));
         ctx.fillRect(x - candleW / 2, bodyTop, candleW, bodyH);
       });
 
-      // 4. EMA 20 Overlay Line
       if (state.showEMA) {
         const emaValues = calculateEMA(candles, 14);
         ctx.strokeStyle = '#38bdf8';
@@ -1838,7 +3216,6 @@
         ctx.stroke();
       }
 
-      // 5. Current Live Price Line & Green Pill Tag on Right Axis
       const lastCandle = candles[candles.length - 1];
       const liveY = priceToY(lastCandle.close);
       const isLastBull = lastCandle.close >= lastCandle.open;
@@ -1853,7 +3230,6 @@
       ctx.stroke();
       ctx.setLineDash([]);
 
-      // Price pill
       ctx.fillStyle = tagColor;
       ctx.beginPath();
       ctx.roundRect(plotW + 2, liveY - 9, rightAxisW - 5, 18, 4);
@@ -1863,13 +3239,11 @@
       ctx.font = 'bold 10px "JetBrains Mono", monospace';
       ctx.fillText(formatAssetPrice(lastCandle.close, asset.decimals), plotW + 6, liveY + 3.5);
 
-      // 6. RSI 14 Sub-Chart
       if (state.showRSI) {
         const rsiTop = mainChartH + 6;
         const rsiValues = calculateRSI(candles, 14);
         const latestRsi = rsiValues[rsiValues.length - 1];
 
-        // Separator line
         ctx.strokeStyle = '#192740';
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -1877,7 +3251,6 @@
         ctx.lineTo(width, rsiTop);
         ctx.stroke();
 
-        // RSI 70 & 30 dashed guides
         const y70 = rsiTop + ((100 - 70) / 100) * rsiHeight;
         const y30 = rsiTop + ((100 - 30) / 100) * rsiHeight;
         ctx.strokeStyle = '#1f2f4d';
@@ -1893,7 +3266,6 @@
         ctx.fillText('70.00', plotW + 6, y70 + 3);
         ctx.fillText('30.00', plotW + 6, y30 + 3);
 
-        // RSI Line
         ctx.strokeStyle = '#a855f7';
         ctx.lineWidth = 1.4;
         ctx.beginPath();
@@ -1905,13 +3277,11 @@
         });
         ctx.stroke();
 
-        // RSI Label
         ctx.fillStyle = '#c084fc';
         ctx.font = 'bold 10px "Inter", sans-serif';
         ctx.fillText(`RSI(14) ${latestRsi.toFixed(2)}`, 8, rsiTop + 12);
       }
 
-      // 7. Time Labels at Bottom
       const timeLabels = ['19:00', '20:00', '21:00', '22:00'];
       ctx.fillStyle = '#64748b';
       ctx.font = '10px "JetBrains Mono", monospace';
@@ -1920,7 +3290,6 @@
         ctx.fillText(lbl, x, height - 5);
       });
 
-      // 8. Interactive Crosshair on Hover/Touch
       if (state.crosshair && state.crosshair.x < plotW && state.crosshair.y < mainChartH) {
         ctx.strokeStyle = 'rgba(148, 163, 184, 0.5)';
         ctx.setLineDash([3, 3]);
@@ -1934,7 +3303,6 @@
       }
     }
 
-    // Canvas mouse/touch listeners for crosshair
     function setupCanvasEvents() {
       const canvas = document.getElementById('tradingCanvas');
       if (!canvas) return;
@@ -1971,17 +3339,13 @@
       tickCounter++;
 
       ASSETS.forEach(asset => {
-        // Subtle realistic random walk
         const pctMove = (Math.random() - 0.495) * 0.0014;
-        const oldPrice = asset.price;
         asset.price = +(asset.price * (1 + pctMove)).toFixed(asset.decimals);
         asset.changePct = +(asset.changePct + pctMove * 100).toFixed(2);
 
-        // Update sparkline
         asset.sparkline.push(asset.price);
         if (asset.sparkline.length > 10) asset.sparkline.shift();
 
-        // Update candles for this asset
         const candles = state.candlesBySymbol[asset.symbol];
         if (candles && candles.length > 0) {
           const last = candles[candles.length - 1];
@@ -1990,7 +3354,6 @@
           if (asset.price < last.low) last.low = asset.price;
           last.volume += Math.floor(Math.random() * 15);
 
-          // Spawn a new candle every 8 ticks
           if (tickCounter % 8 === 0) {
             candles.push({
               open: asset.price,
@@ -2004,7 +3367,6 @@
         }
       });
 
-      // Refresh visible sections smoothly
       updateFinancialUI();
 
       if (state.activeTab === 'beranda') {
@@ -2022,6 +3384,24 @@
 
     // -------------------- 12. BOOTSTRAP APPLICATION --------------------
     window.addEventListener('load', () => {
+      // Initialize saved language silently on load
+      const savedLangObj = LANGUAGES.find(l => l.code === state.lang) || LANGUAGES[0];
+      document.documentElement.lang = savedLangObj.code;
+      document.getElementById('appShell').setAttribute('dir', savedLangObj.dir);
+      document.getElementById('headerLangFlag').textContent = savedLangObj.flag;
+      document.getElementById('headerLangCode').textContent = savedLangObj.code.toUpperCase();
+      document.getElementById('settingsActiveLangFlag').textContent = savedLangObj.flag;
+      document.getElementById('settingsActiveLangNative').textContent = savedLangObj.native;
+      document.getElementById('settingsActiveLangSub').textContent = `${savedLangObj.english} • ${savedLangObj.region}`;
+
+      document.querySelectorAll('.quick-lang-pill').forEach(btn => {
+        if (btn.dataset.lang === savedLangObj.code) {
+          btn.classList.add('border-emeraldNeon', 'bg-emeraldNeon/15', 'text-emeraldNeon');
+          btn.classList.remove('border-[#1a273d]', 'bg-[#080e19]', 'text-slate-200');
+        }
+      });
+
+      applyTranslations();
       renderHomeMarketList();
       renderMarketCategories();
       renderMarketPage();
@@ -2042,7 +3422,6 @@
         }
       });
 
-      // Start live market simulation loop (every 1.2s)
       setInterval(simulateMarketTick, 1200);
     });
   </script>
