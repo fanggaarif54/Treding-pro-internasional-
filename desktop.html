@@ -136,7 +136,7 @@
 
     <!-- Simulated Mobile Status Bar -->
     <div class="hidden sm:flex items-center justify-between px-6 pt-2.5 pb-1 text-[11px] font-semibold text-slate-300 select-none shrink-0 bg-[#060b14]">
-      <span id="statusClock">22:16</span>
+      <span id="statusClock">22:26</span>
       <div class="w-24 h-4 bg-black rounded-full border border-slate-800/80"></div>
       <div class="flex items-center gap-1.5 text-[10px]">
         <i class="fa-solid fa-signal"></i>
@@ -172,7 +172,7 @@
             <span id="headerLangCode" class="text-[11px] font-bold uppercase text-emeraldNeon">ID</span>
           </button>
 
-          <button onclick="showToast(t('toastSystemOptimal'), 'info')" class="relative w-9 h-9 rounded-full bg-[#0d1522] border border-[#1a273d] flex items-center justify-center text-slate-300 hover:text-white transition">
+          <button onclick="showToast(t('toastSystemOptimal'), 'info')" class="relative w-9 h-9 rounded-full bg-[#0d1522] border border-[#1a273d] flex items-center justify-center text-slate-300 hover:text-white transition cursor-pointer">
             <i class="fa-regular fa-bell text-sm"></i>
             <span class="absolute top-2 right-2.5 w-1.5 h-1.5 rounded-full bg-emeraldNeon"></span>
           </button>
@@ -230,7 +230,7 @@
             <div>
               <div class="flex items-center gap-2 text-slate-400 text-xs font-medium">
                 <span data-i18n="accountBalance">Account Balance</span>
-                <button onclick="toggleBalanceVisibility()" class="text-slate-400 hover:text-white transition">
+                <button onclick="toggleBalanceVisibility()" class="text-slate-400 hover:text-white transition cursor-pointer">
                   <i id="eyeIcon" class="fa-regular fa-eye text-xs"></i>
                 </button>
                 <span id="homeAccountBadge" class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emeraldNeon/10 text-emeraldNeon">Guest</span>
@@ -255,35 +255,35 @@
       <!-- Quick Action Icons Row -->
       <div class="px-4 mt-3.5">
         <div class="grid grid-cols-5 gap-2">
-          <button onclick="switchTab('trade')" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl bg-[#0c1422] hover:bg-[#132036] border border-[#1a273d] transition active:scale-95">
+          <button onclick="switchTab('trade')" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl bg-[#0c1422] hover:bg-[#132036] border border-[#1a273d] transition active:scale-95 cursor-pointer">
             <div class="w-9 h-9 rounded-xl bg-emeraldNeon/10 flex items-center justify-center text-emeraldNeon">
               <i class="fa-solid fa-chart-line text-sm"></i>
             </div>
             <span class="text-[11px] font-medium text-slate-200" data-i18n="quickTrade">Trade</span>
           </button>
 
-          <button onclick="switchTab('market')" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl bg-[#0c1422] hover:bg-[#132036] border border-[#1a273d] transition active:scale-95">
+          <button onclick="switchTab('market')" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl bg-[#0c1422] hover:bg-[#132036] border border-[#1a273d] transition active:scale-95 cursor-pointer">
             <div class="w-9 h-9 rounded-xl bg-sky-500/10 flex items-center justify-center text-sky-400">
               <i class="fa-solid fa-globe text-sm"></i>
             </div>
             <span class="text-[11px] font-medium text-slate-200" data-i18n="quickMarkets">Markets</span>
           </button>
 
-          <button onclick="switchTab('riwayat')" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl bg-[#0c1422] hover:bg-[#132036] border border-[#1a273d] transition active:scale-95">
+          <button onclick="switchTab('riwayat')" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl bg-[#0c1422] hover:bg-[#132036] border border-[#1a273d] transition active:scale-95 cursor-pointer">
             <div class="w-9 h-9 rounded-xl bg-cyan-500/10 flex items-center justify-center text-cyan-400">
               <i class="fa-solid fa-chart-pie text-sm"></i>
             </div>
             <span class="text-[11px] font-medium text-slate-200" data-i18n="quickPortfolio">Portfolio</span>
           </button>
 
-          <button onclick="switchTab('riwayat', true)" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl bg-[#0c1422] hover:bg-[#132036] border border-[#1a273d] transition active:scale-95">
+          <button onclick="switchTab('riwayat', true)" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl bg-[#0c1422] hover:bg-[#132036] border border-[#1a273d] transition active:scale-95 cursor-pointer">
             <div class="w-9 h-9 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400">
               <i class="fa-regular fa-newspaper text-sm"></i>
             </div>
             <span class="text-[11px] font-medium text-slate-200" data-i18n="quickNews">News</span>
           </button>
 
-          <button onclick="openLanguageModal()" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl bg-[#0c1422] hover:bg-[#132036] border border-[#1a273d] transition active:scale-95">
+          <button onclick="openLanguageModal()" class="flex flex-col items-center gap-1.5 p-2.5 rounded-2xl bg-[#0c1422] hover:bg-[#132036] border border-[#1a273d] transition active:scale-95 cursor-pointer">
             <div class="w-9 h-9 rounded-xl bg-emeraldNeon/10 flex items-center justify-center text-emeraldNeon">
               <i class="fa-solid fa-language text-sm"></i>
             </div>
@@ -296,7 +296,7 @@
       <div class="px-4 mt-4">
         <div class="flex items-center justify-between mb-2.5">
           <h2 class="text-sm font-bold text-white tracking-wide" data-i18n="globalMarkets">Pasar Global</h2>
-          <button onclick="switchTab('market')" class="text-xs font-semibold text-sky-400 hover:text-sky-300 flex items-center gap-1">
+          <button onclick="switchTab('market')" class="text-xs font-semibold text-sky-400 hover:text-sky-300 flex items-center gap-1 cursor-pointer">
             <span data-i18n="viewAll">Lihat Semua</span>
             <i class="fa-solid fa-arrow-right text-[10px]"></i>
           </button>
@@ -350,10 +350,10 @@
         </div>
 
         <div class="flex items-center gap-2">
-          <button onclick="toggleFavoriteAsset()" id="favAssetBtn" class="w-8 h-8 rounded-lg bg-[#0c1422] border border-[#1a273d] flex items-center justify-center text-amber-400 hover:bg-[#152238] transition">
+          <button onclick="toggleFavoriteAsset()" id="favAssetBtn" class="w-8 h-8 rounded-lg bg-[#0c1422] border border-[#1a273d] flex items-center justify-center text-amber-400 hover:bg-[#152238] transition cursor-pointer">
             <i class="fa-solid fa-star text-xs"></i>
           </button>
-          <button onclick="toggleLayoutWidth()" class="w-8 h-8 rounded-lg bg-[#0c1422] border border-[#1a273d] flex items-center justify-center text-slate-300 hover:text-white transition">
+          <button onclick="toggleLayoutWidth()" class="w-8 h-8 rounded-lg bg-[#0c1422] border border-[#1a273d] flex items-center justify-center text-slate-300 hover:text-white transition cursor-pointer">
             <i class="fa-solid fa-expand text-xs"></i>
           </button>
         </div>
@@ -365,11 +365,11 @@
 
       <div class="px-4 py-1.5 flex items-center justify-between bg-[#060b14] text-[11px]">
         <div class="flex items-center gap-3">
-          <button onclick="toggleIndicator('ema')" id="btnToggleEma" class="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-sky-500/15 border border-sky-500/40 text-sky-300 font-semibold transition">
+          <button onclick="toggleIndicator('ema')" id="btnToggleEma" class="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-sky-500/15 border border-sky-500/40 text-sky-300 font-semibold transition cursor-pointer">
             <span class="w-2 h-2 rounded-full bg-sky-400"></span>
             <span>EMA 20</span>
           </button>
-          <button onclick="toggleIndicator('rsi')" id="btnToggleRsi" class="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-purple-500/15 border border-purple-500/40 text-purple-300 font-semibold transition">
+          <button onclick="toggleIndicator('rsi')" id="btnToggleRsi" class="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-purple-500/15 border border-purple-500/40 text-purple-300 font-semibold transition cursor-pointer">
             <span class="w-2 h-2 rounded-full bg-purple-400"></span>
             <span>RSI 14</span>
           </button>
@@ -387,14 +387,14 @@
         <div class="flex items-center justify-between mb-2.5 bg-[#0c1422] border border-[#1a273d] rounded-xl px-3 py-1.5">
           <span class="text-[11px] font-semibold text-slate-400" data-i18n="volumeLot">Volume (Lot):</span>
           <div class="flex items-center gap-1.5">
-            <button onclick="adjustLot(-0.1)" class="w-6 h-6 rounded-md bg-[#152238] hover:bg-[#1e3150] text-white font-bold text-xs flex items-center justify-center">-</button>
+            <button onclick="adjustLot(-0.1)" class="w-6 h-6 rounded-md bg-[#152238] hover:bg-[#1e3150] text-white font-bold text-xs flex items-center justify-center cursor-pointer">-</button>
             <input id="lotSizeInput" type="number" step="0.05" min="0.01" max="50" value="0.10" class="w-16 text-center bg-transparent font-mono font-bold text-xs text-white focus:outline-none" />
-            <button onclick="adjustLot(0.1)" class="w-6 h-6 rounded-md bg-[#152238] hover:bg-[#1e3150] text-white font-bold text-xs flex items-center justify-center">+</button>
+            <button onclick="adjustLot(0.1)" class="w-6 h-6 rounded-md bg-[#152238] hover:bg-[#1e3150] text-white font-bold text-xs flex items-center justify-center cursor-pointer">+</button>
           </div>
           <div class="flex items-center gap-1">
-            <button onclick="setLot(0.10)" class="px-1.5 py-0.5 rounded bg-[#142034] hover:bg-emeraldNeon/20 text-[10px] font-mono text-slate-300">0.1</button>
-            <button onclick="setLot(0.50)" class="px-1.5 py-0.5 rounded bg-[#142034] hover:bg-emeraldNeon/20 text-[10px] font-mono text-slate-300">0.5</button>
-            <button onclick="setLot(1.00)" class="px-1.5 py-0.5 rounded bg-[#142034] hover:bg-emeraldNeon/20 text-[10px] font-mono text-slate-300">1.0</button>
+            <button onclick="setLot(0.10)" class="px-1.5 py-0.5 rounded bg-[#142034] hover:bg-emeraldNeon/20 text-[10px] font-mono text-slate-300 cursor-pointer">0.1</button>
+            <button onclick="setLot(0.50)" class="px-1.5 py-0.5 rounded bg-[#142034] hover:bg-emeraldNeon/20 text-[10px] font-mono text-slate-300 cursor-pointer">0.5</button>
+            <button onclick="setLot(1.00)" class="px-1.5 py-0.5 rounded bg-[#142034] hover:bg-emeraldNeon/20 text-[10px] font-mono text-slate-300 cursor-pointer">1.0</button>
           </div>
         </div>
 
@@ -419,9 +419,9 @@
 
       <div class="px-4 mt-2">
         <div class="flex items-center border-b border-[#1a273d] text-xs font-bold">
-          <button onclick="switchOrderTab('orderbook')" id="tab-orderbook" class="pb-2 px-3 border-b-2 border-emeraldNeon text-white transition" data-i18n="orderBook">Order Book</button>
-          <button onclick="switchOrderTab('depth')" id="tab-depth" class="pb-2 px-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition" data-i18n="marketDepth">Market Depth</button>
-          <button onclick="switchOrderTab('recent')" id="tab-recent" class="pb-2 px-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition" data-i18n="recentTrades">Trades</button>
+          <button onclick="switchOrderTab('orderbook')" id="tab-orderbook" class="pb-2 px-3 border-b-2 border-emeraldNeon text-white transition cursor-pointer" data-i18n="orderBook">Order Book</button>
+          <button onclick="switchOrderTab('depth')" id="tab-depth" class="pb-2 px-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition cursor-pointer" data-i18n="marketDepth">Market Depth</button>
+          <button onclick="switchOrderTab('recent')" id="tab-recent" class="pb-2 px-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition cursor-pointer" data-i18n="recentTrades">Trades</button>
         </div>
 
         <div id="orderBookContent" class="py-2.5"></div>
@@ -437,7 +437,7 @@
           </div>
           <h1 class="text-lg font-extrabold text-white" data-i18n="portfolioTitle">Portfolio</h1>
         </div>
-        <button onclick="switchTab('trade')" class="px-3 py-1.5 rounded-xl bg-[#0c1422] border border-[#1a273d] text-xs font-semibold text-emeraldNeon hover:bg-[#132036] transition" data-i18n="newTradeBtn">
+        <button onclick="switchTab('trade')" class="px-3 py-1.5 rounded-xl bg-[#0c1422] border border-[#1a273d] text-xs font-semibold text-emeraldNeon hover:bg-[#132036] transition cursor-pointer" data-i18n="newTradeBtn">
           + Trade Baru
         </button>
       </header>
@@ -700,7 +700,7 @@
               <div class="text-xs font-bold text-white" data-i18n="virtualDepositTitle">Deposit Dana Virtual</div>
               <div class="text-[11px] text-slate-400" data-i18n="virtualDepositDesc">Tambah saldo simulasi instan</div>
             </div>
-            <button onclick="openDepositModal()" class="px-3 py-1.5 rounded-xl bg-emeraldNeon/15 border border-emeraldNeon text-emeraldNeon text-xs font-bold hover:bg-emeraldNeon/25 transition">
+            <button onclick="openDepositModal()" class="px-3 py-1.5 rounded-xl bg-emeraldNeon/15 border border-emeraldNeon text-emeraldNeon text-xs font-bold hover:bg-emeraldNeon/25 transition cursor-pointer">
               + <span data-i18n="deposit">Deposit</span>
             </button>
           </div>
@@ -721,7 +721,7 @@
               <div class="text-xs font-bold text-crimsonNeon" data-i18n="resetDemoTitle">Reset Akun Demo</div>
               <div class="text-[11px] text-slate-400" data-i18n="resetDemoDesc">Kembalikan saldo ke $25,160.30 awal</div>
             </div>
-            <button onclick="resetDemoAccount()" class="px-3 py-1.5 rounded-xl bg-crimsonNeon/15 border border-crimsonNeon/50 text-crimsonNeon text-xs font-bold hover:bg-crimsonNeon/25 transition" data-i18n="resetBtn">
+            <button onclick="resetDemoAccount()" class="px-3 py-1.5 rounded-xl bg-crimsonNeon/15 border border-crimsonNeon/50 text-crimsonNeon text-xs font-bold hover:bg-crimsonNeon/25 transition cursor-pointer" data-i18n="resetBtn">
               Reset
             </button>
           </div>
@@ -788,7 +788,6 @@
           </button>
         </div>
 
-        <!-- Tabs: Login / Register -->
         <div class="grid grid-cols-2 gap-1.5 bg-[#070c16] p-1 rounded-xl border border-[#18263e] mb-3 text-xs font-bold">
           <button onclick="switchAuthMode('login')" id="authTabLogin" class="py-1.5 rounded-lg bg-emeraldNeon text-[#04140b] transition cursor-pointer" data-i18n="loginTab">Masuk</button>
           <button onclick="switchAuthMode('register')" id="authTabRegister" class="py-1.5 rounded-lg text-slate-400 hover:text-white transition cursor-pointer" data-i18n="registerTab">Daftar</button>
@@ -865,7 +864,7 @@
             </div>
             <h3 class="text-base font-extrabold text-white" data-i18n="depositModalTitle">Deposit Dana</h3>
           </div>
-          <button onclick="closeDepositModal()" class="w-7 h-7 rounded-full bg-[#152238] text-slate-400 hover:text-white flex items-center justify-center">
+          <button onclick="closeDepositModal()" class="w-7 h-7 rounded-full bg-[#152238] text-slate-400 hover:text-white flex items-center justify-center cursor-pointer">
             <i class="fa-solid fa-xmark text-xs"></i>
           </button>
         </div>
@@ -873,9 +872,9 @@
         <p class="text-xs text-slate-400 mb-3" data-i18n="depositModalDesc">Pilih atau masukkan nominal deposit virtual instan (USD) ke akun trading Anda:</p>
 
         <div class="grid grid-cols-3 gap-2 mb-3">
-          <button onclick="setDepositAmount(500)" class="py-2 rounded-xl bg-[#121e33] hover:bg-emeraldNeon/20 border border-[#1f3152] text-xs font-mono font-bold text-white transition">$500</button>
-          <button onclick="setDepositAmount(2500)" class="py-2 rounded-xl bg-[#121e33] hover:bg-emeraldNeon/20 border border-[#1f3152] text-xs font-mono font-bold text-white transition">$2,500</button>
-          <button onclick="setDepositAmount(10000)" class="py-2 rounded-xl bg-[#121e33] hover:bg-emeraldNeon/20 border border-[#1f3152] text-xs font-mono font-bold text-white transition">$10,000</button>
+          <button onclick="setDepositAmount(500)" class="py-2 rounded-xl bg-[#121e33] hover:bg-emeraldNeon/20 border border-[#1f3152] text-xs font-mono font-bold text-white transition cursor-pointer">$500</button>
+          <button onclick="setDepositAmount(2500)" class="py-2 rounded-xl bg-[#121e33] hover:bg-emeraldNeon/20 border border-[#1f3152] text-xs font-mono font-bold text-white transition cursor-pointer">$2,500</button>
+          <button onclick="setDepositAmount(10000)" class="py-2 rounded-xl bg-[#121e33] hover:bg-emeraldNeon/20 border border-[#1f3152] text-xs font-mono font-bold text-white transition cursor-pointer">$10,000</button>
         </div>
 
         <div class="relative mb-4">
@@ -1742,13 +1741,13 @@
       if (type === 'ema') {
         state.showEMA = !state.showEMA;
         document.getElementById('btnToggleEma').className = state.showEMA
-          ? 'flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-sky-500/15 border border-sky-500/40 text-sky-300 font-semibold transition'
-          : 'flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#0c1422] border border-[#1a273d] text-slate-500 font-semibold transition';
+          ? 'flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-sky-500/15 border border-sky-500/40 text-sky-300 font-semibold transition cursor-pointer'
+          : 'flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#0c1422] border border-[#1a273d] text-slate-500 font-semibold transition cursor-pointer';
       } else if (type === 'rsi') {
         state.showRSI = !state.showRSI;
         document.getElementById('btnToggleRsi').className = state.showRSI
-          ? 'flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-purple-500/15 border border-purple-500/40 text-purple-300 font-semibold transition'
-          : 'flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#0c1422] border border-[#1a273d] text-slate-500 font-semibold transition';
+          ? 'flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-purple-500/15 border border-purple-500/40 text-purple-300 font-semibold transition cursor-pointer'
+          : 'flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-[#0c1422] border border-[#1a273d] text-slate-500 font-semibold transition cursor-pointer';
       }
       drawTradingChart();
     }
@@ -1823,8 +1822,8 @@
       ['orderbook', 'depth', 'recent'].forEach(t => {
         const el = document.getElementById(`tab-${t}`);
         el.className = t === tab
-          ? 'pb-2 px-3 border-b-2 border-emeraldNeon text-white transition'
-          : 'pb-2 px-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition';
+          ? 'pb-2 px-3 border-b-2 border-emeraldNeon text-white transition cursor-pointer'
+          : 'pb-2 px-3 border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition cursor-pointer';
       });
       renderOrderBook();
     }
@@ -1859,7 +1858,7 @@
         let tradesHtml = '';
         for (let i = 0; i < 4; i++) {
           const isBuy = Math.random() > 0.45;
-          tradesHtml += `<div class="flex items-center justify-between text-[11px] font-mono py-1"><span class="${isBuy ? 'text-emeraldNeon' : 'text-crimsonNeon'} font-bold">${formatAssetPrice(asset.price + (Math.random() - 0.5) * step * 3, dec)}</span><span class="text-slate-300">${(Math.random() * 2 + 0.05).toFixed(3)}</span><span class="text-slate-500">22:16:${String(50 - i * 8).padStart(2, '0')}</span></div>`;
+          tradesHtml += `<div class="flex items-center justify-between text-[11px] font-mono py-1"><span class="${isBuy ? 'text-emeraldNeon' : 'text-crimsonNeon'} font-bold">${formatAssetPrice(asset.price + (Math.random() - 0.5) * step * 3, dec)}</span><span class="text-slate-300">${(Math.random() * 2 + 0.05).toFixed(3)}</span><span class="text-slate-500">22:26:${String(50 - i * 8).padStart(2, '0')}</span></div>`;
         }
         container.innerHTML = tradesHtml;
       }
