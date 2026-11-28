@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Trending bukan treding 
-• Crypto Exchange Terminal</title>
+    <title>Trending bukan treding • Crypto Exchange Terminal</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
@@ -19,6 +18,16 @@
         }
         body {
             font-family: 'Inter', sans-serif;
+            background:
+                linear-gradient(
+                    rgba(6, 9, 17, 0.72),
+                    rgba(6, 9, 17, 0.86)
+                ),
+                url('/static/images/trading-ev-bg.png');
+            background-size: cover;
+            background-position: center top;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
             background-color: var(--bg-base);
             color: #eaecef;
             touch-action: manipulation;
@@ -28,7 +37,8 @@
         .font-mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
 
         .panel-box {
-            background: linear-gradient(180deg, rgba(13, 19, 34, 0.98) 0%, rgba(9, 13, 24, 0.99) 100%);
+            background: linear-gradient(180deg, rgba(13, 19, 34, 0.88) 0%, rgba(9, 13, 24, 0.92) 100%);
+            backdrop-filter: blur(8px);
             border: 1px solid var(--border-subtle);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
         }
@@ -84,13 +94,13 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col bg-[#060911] text-slate-100">
+<body class="min-h-screen flex flex-col text-slate-100">
 
     <!-- TOAST CONTAINER -->
     <div id="toastContainer" class="fixed top-16 right-3 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
     <!-- TOP EXCHANGE NAVBAR -->
-    <header class="bg-[#0b101d] border-b border-amber-500/20 px-3 lg:px-5 py-2.5 flex justify-between items-center sticky top-0 z-40">
+    <header class="bg-[#0b101d]/80 backdrop-blur-md border-b border-amber-500/20 px-3 lg:px-5 py-2.5 flex justify-between items-center sticky top-0 z-40">
         <div class="flex items-center gap-3">
             <div class="w-9 h-9 rounded-xl btn-gold flex items-center justify-center font-cyber font-black text-sm shadow">
                 TP
@@ -133,7 +143,7 @@
     </header>
 
     <!-- MARKET TICKER BAR -->
-    <section class="bg-[#090d18] border-b border-slate-800/80 px-3 lg:px-5 py-2 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">
+    <section class="bg-[#090d18]/80 backdrop-blur-md border-b border-slate-800/80 px-3 lg:px-5 py-2 flex flex-wrap lg:flex-nowrap items-center justify-between gap-3">
         <!-- Pair Selector Pills -->
         <div class="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-1 lg:pb-0 w-full lg:w-auto">
             <button onclick="switchAsset('BTCUSDT')" id="pair-BTCUSDT" class="pair-pill px-3 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap btn-gold font-cyber">BTC/USDT</button>
@@ -230,12 +240,12 @@
                 </div>
 
                 <!-- Canvas Area + Price Scale -->
-                <div id="chartContainer" class="flex-1 bg-[#05080f] rounded-lg border border-slate-800/80 relative flex overflow-hidden touch-none select-none min-h-[320px] lg:min-h-[420px]">
+                <div id="chartContainer" class="flex-1 bg-[#05080f]/85 rounded-lg border border-slate-800/80 relative flex overflow-hidden touch-none select-none min-h-[320px] lg:min-h-[420px]">
                     <div class="flex-1 flex flex-col relative">
                         <div class="flex-1 relative">
                             <canvas id="mainCandleChart" class="w-full h-full block cursor-crosshair"></canvas>
                         </div>
-                        <div class="h-14 border-t border-slate-800/70 relative bg-[#04070d]">
+                        <div class="h-14 border-t border-slate-800/70 relative bg-[#04070d]/85">
                             <canvas id="volumeChart" class="w-full h-full block"></canvas>
                             <span class="absolute left-2 top-1 text-[9px] font-mono-num text-slate-500">VOL</span>
                         </div>
@@ -308,7 +318,7 @@
             <div class="panel-box rounded-xl p-3 flex flex-col justify-between gap-3">
                 <div class="space-y-3">
                     <!-- Wallet Summary Desktop -->
-                    <div class="bg-[#070b14] border border-amber-500/25 rounded-xl p-3 flex justify-between items-center">
+                    <div class="bg-[#070b14]/85 border border-amber-500/25 rounded-xl p-3 flex justify-between items-center">
                         <div>
                             <span id="balanceTitleLabel" class="text-[10px] font-cyber text-amber-400 block">SALDO AKUN (RIIL)</span>
                             <span id="balanceDisplay" class="text-base font-mono-num font-bold text-white">Rp 0</span>
@@ -371,7 +381,7 @@
                     </div>
 
                     <!-- Summary Box -->
-                    <div class="bg-[#070b14] rounded-xl p-2.5 border border-slate-800/80 space-y-1 text-[11px]">
+                    <div class="bg-[#070b14]/85 rounded-xl p-2.5 border border-slate-800/80 space-y-1 text-[11px]">
                         <div class="flex justify-between">
                             <span class="text-slate-400">Estimasi Payout:</span>
                             <span id="estPayout" class="font-mono-num font-bold text-emerald-400">Rp 19.000</span>
